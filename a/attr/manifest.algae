@@ -1,6 +1,7 @@
 PKG_NAME="attr"
-PKG_VER=$(git ls-remote --tags --refs "https://https.git.savannah.gnu.org/git/attr.git" | awk -F/ '{print $NF}' | tail -n 1)
-PKG_URL="https://https.git.savannah.gnu.org/git/attr.git"
+# This should be https.git, however that stalls for git specifically. 
+PKG_VER=$(git ls-remote --tags --refs "https://git.savannah.gnu.org/git/attr.git" | awk -F/ '{print $NF}' | tail -n 1)
+PKG_URL="https://git.savannah.gnu.org/git/attr.git"
 MAKE_DEPENDS="glibc"
 
 FLAG_GIT=1
