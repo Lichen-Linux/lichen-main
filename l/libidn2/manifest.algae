@@ -1,0 +1,12 @@
+PKG_NAME="libidn2"
+PKG_VER=$(curl -s https://ftp.gnu.org/gnu/libidn/ | grep -oP 'libidn2-\K[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)
+PKG_URL="https://ftpmirror.gnu.org/gnu/libidn/libidn2-${PKG_VER}.tar.gz"
+MAKE_DEPENDS="glibc"
+
+FLAG_PREPACKAGED=1
+
+build() {
+    ./configure --prefix=/usr --libdir=/usr/lib
+    make -j$(nproc)
+    make DESTDIR="$PKG_DEST_DIR" install
+}

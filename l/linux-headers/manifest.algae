@@ -1,21 +1,12 @@
-PKG_NAME="linux-headers-libbundle"
+PKG_NAME="linux-headers"
 PKG_PRETTY="Linux Headers"
 PKG_DESC="Linux kernel UAPI headers"
-PKG_VER="7.3.1"
-KERNEL_SUBSTRING="${PKG_VER%%.*}.x"
+KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP 'v[0-9].x' | sort -V | tail -n 1)
+PKG_VER=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/" | grep -oP 'linux-[0-9+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/linux-//;s/\.tar.xz//' | sort -V | tail -n 1)
 PKG_URL="https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/linux-${PKG_VER}.tar.xz"
+MAKE_DEPENDS="glibc"
 
 FLAG_PREPACKAGED=1
-FLAG_LIB=1
-
-update() {
-  latest_tag=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/" | grep -oP 'linux-[0-9+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/linux-//;s/\.tar.xz//' | sort -V | tail -n 1)
-  echo "Latest tagged release: $latest_tag"
-  if [ -n "$latest_tag" ] && [ "$latest_tag" != "$PKG_VER" ]; then
-     FLAG_OOD=1
-     sed -i "s/^PKG_VER=.*/PKG_VER=\"$latest_tag\"/" "$ST_PATH"
-  fi
-}
 
 build() {
   make mrproper
