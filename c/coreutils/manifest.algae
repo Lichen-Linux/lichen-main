@@ -1,0 +1,33 @@
+PKG_NAME="coreutils"
+PKG_PRETTY="Coreutils"
+PKG_DESC="Basic file, shell and text manipulation utilities of the GNU operating system"
+PKG_VER="9.12"
+PKG_URL="https://ftp.gnu.org/gnu/coreutils/coreutils-${PKG_VER}.tar.gz"
+MAKE_DEPENDS="glibc acl attr ncurses gmp readline openssl"
+
+FLAG_PREPACKAGED=1
+
+# Functions
+
+update() {
+    latest_tag=$(curl -s "https://ftp.gnu.org/gnu/coreutils/" | grep -oP 'coreutils-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.gz' | sed 's/coreutils-//;s/\.tar\.gz//' | sort -V | tail -n 1)
+    echo "Latest tagged release: $latest_tag"
+    if [ -n "$latest_tag" ] && [ "$latest_tag" != "$PKG_VER" ]; then
+       FLAG_OOD=1
+       sed -i "s/^PKG_VER=.*/PKG_VER=\"$latest_tag\"/" "$ST_PATH"
+    fi
+}
+
+build() {
+    build_flags=(
+	--prefix="/opt/syspackages/${PKG_NAME}-${PKG_VER}"
+	--enable-install-program=hostname
+	--libexecdir="/opt/syspackages/${PKG_NAME}-${PKG_VER}/lib/coreutils"
+	--enable-no-install-program=kill,uptime
+        --with-openssl
+    )
+    ./configure "${_build_flags[@]}"
+
+    make -j$(nproc)
+    make install DESTDIR="$PKG_DEST_DIR"
+}
