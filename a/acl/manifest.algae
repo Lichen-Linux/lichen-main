@@ -1,6 +1,6 @@
 PKG_NAME="acl"
-PKG_VER=$(git ls-remote --tags --refs "https://https.git.savannah.gnu.org/git/acl.git" | awk -F/ '{print $NF}' | sed 's/^v//' | tail -n 1)
-PKG_URL="https://https.git.savannah.gnu.org/git/acl.git"
+PKG_VER=$(git ls-remote --tags --refs "https://github.com/GitMirroring/acl.git" | awk -F/ '{print $NF}' | sed 's/^v//' | tail -n 1)
+PKG_URL="https://github.com/GitMirroring/acl.git"
 MAKE_DEPENDS="glibc attr"
 
 FLAG_GIT=1
