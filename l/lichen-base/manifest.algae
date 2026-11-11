@@ -4,6 +4,8 @@ PKG_DESC="The base filesystem for Lira OS"
 PKG_VER="0.1"
 PKG_URL="https://github.com/so4neet/lira-base.git"
 
+PKG_JOB_PRIORITY=1 # Just tar and cp lmao
+
 MAKE_DEPENDS="cowsay"
 
 FLAG_GIT=1

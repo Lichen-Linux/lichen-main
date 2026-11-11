@@ -3,6 +3,8 @@ PKG_VER=$(curl -s "https://ftp.gnu.org/gnu/readline/" | grep -oP 'readline-[0-9]
 PKG_URL="https://ftp.gnu.org/gnu/readline/readline-${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc ncurses"
 
+PKG_JOB_PRIORITY=20
+
 FLAG_PREPACKAGED=1
 
 build() {

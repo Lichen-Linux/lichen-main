@@ -3,6 +3,8 @@ PKG_VER=$(curl -s https://api.github.com/repos/PCRE2Project/pcre2/releases/lates
 PKG_URL="https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${PKG_VER}/pcre2-${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=15
+
 FLAG_PREPACKAGED=1
 
 build() {

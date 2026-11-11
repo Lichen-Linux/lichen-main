@@ -3,6 +3,8 @@ PKG_VER=$(git ls-remote --tags --refs "https://github.com/mirror/ncurses.git" | 
 PKG_URL="https://github.com/mirror/ncurses.git"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=30
+
 FLAG_GIT=1
 
 build() {

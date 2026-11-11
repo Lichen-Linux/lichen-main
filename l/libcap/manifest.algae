@@ -3,6 +3,8 @@ PKG_VER=$(git ls-remote --tags --refs "https://git.kernel.org/pub/scm/libs/libca
 PKG_URL="https://git.kernel.org/pub/scm/libs/libcap/libcap.git"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=15
+
 FLAG_GIT=1
 
 build() {

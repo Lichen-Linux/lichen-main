@@ -3,6 +3,8 @@ PKG_VER=$(curl -s https://api.github.com/repos/meta/zstd/releases/latest | grep 
 PKG_URL="https://github.com/meta/zstd/releases/download/v${PKG_VER}/zstd-${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=15
+
 FLAG_PREPACKAGED=1
 
 build() {

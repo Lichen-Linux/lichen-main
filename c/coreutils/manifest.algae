@@ -5,6 +5,8 @@ PKG_VER=$(curl -s "https://ftp.gnu.org/gnu/coreutils/" | grep -oP 'coreutils-[0-
 PKG_URL="https://ftp.gnu.org/gnu/coreutils/coreutils-${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc acl attr ncurses gmp readline openssl"
 
+PKG_JOB_PRIORITY=50
+
 FLAG_PREPACKAGED=1
 
 build() {

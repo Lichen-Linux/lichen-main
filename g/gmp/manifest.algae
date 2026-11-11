@@ -3,6 +3,8 @@ PKG_VER=$(git ls-remote --tags --refs "https://github.com/gmp-mirror/gmp.git" | 
 PKG_URL="https://github.com/gmp-mirror/gmp.git"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=75
+
 FLAG_GIT=1
 
 build() {

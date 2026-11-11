@@ -3,6 +3,8 @@ PKG_VER=$(git ls-remote --tags --refs "https://github.com/GitMirroring/acl.git" 
 PKG_URL="https://github.com/GitMirroring/acl.git"
 MAKE_DEPENDS="glibc attr"
 
+PKG_JOB_PRIORITY=25
+
 FLAG_GIT=1
 
 build() {

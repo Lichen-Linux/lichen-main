@@ -3,6 +3,8 @@ PKG_VER=$(curl -s https://www.kernel.org/pub/linux/utils/kernel/kmod/ | grep -oP
 PKG_URL="https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-${PKG_VER}.tar.xz"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=25
+
 FLAG_PREPACKAGED=1
 
 build() {

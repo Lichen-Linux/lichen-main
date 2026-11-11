@@ -3,6 +3,8 @@ PKG_VER=$(curl -s https://ftp.gnu.org/gnu/libidn/ | grep -oP 'libidn2-\K[0-9]+\.
 PKG_URL="https://ftpmirror.gnu.org/gnu/libidn/libidn2-${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=15
+
 FLAG_PREPACKAGED=1
 
 build() {

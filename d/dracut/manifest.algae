@@ -5,6 +5,8 @@ PKG_VER=$(curl -s https://api.github.com/repos/dracutdevs/dracut/releases/latest
 PKG_URL="https://github.com/dracutdevs/dracut/archive/refs/tags/${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc kmod util-linux linux asciidoc"
 
+PKG_JOB_PRIORITY=15
+
 FLAG_PREPACKAGED=1
 
 build() {

@@ -1,0 +1,41 @@
+PKG_NAME="linux"
+PKG_PRETTY="Linux"
+PKG_DESC="Linux Kernel"
+PKG_VER="7.3.1"
+KERNEL_SUBSTRING="${PKG_VER%%.*}.x"
+PKG_URL="https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/linux-${PKG_VER}.tar.xz"
+
+BUILD_DEPENDS="linux-headers-libbundle"
+
+FLAG_PREPACKAGED=1
+FLAG_COREPACKAGE=1
+
+# Functions
+
+update() {
+    latest_tag=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/" | grep -oP 'linux-[0-9+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/linux-//;s/\.tar\.xz//' | sort -V | tail -n 1)
+    echo "Latest tagged release: $latest_tag"
+    if [ -n "$latest_tag" ] && [ "$latest_tag" != "$PKG_VER" ]; then
+       FLAG_OOD=1
+       sed -i "s/^PKG_VER=.*/PKG_VER=\"$latest_tag\"/" "$ST_PATH"
+    fi
+}
+
+build() {
+    make mrproper
+    make x86_64_defconfig
+
+    make -j$(nproc) ARCH=x86_64 bzImage modules
+
+    mkdir -p "${PKG_DEST_DIR}/boot"
+    mkdir -p "${PKG_DEST_DIR}/lib/modules"
+
+    local KERNEL_REL
+    KERNEL_REL="$(make kernelrelease)"
+    make INSTALL_MOD_PATH="${PKG_DEST_DIR}" modules_install
+    cp arch/x86/boot/bzImage "${PKG_DEST_DIR}/boot/vmlinuz-$KERNEL_REL-lira"
+    local mod_dir="$PKG_DEST_DIR/lib/modules"
+    if [ -d "$mod_dir" ]; then
+      find "$mod_dir" -maxdepth 2 \( -name "build" -o -name "source" \) -delete
+    fi
+}

@@ -3,6 +3,8 @@ PKG_VER=$(curl -s https://api.github.com/repos/libbpf/libbpf/releases/latest | g
 PKG_URL="https://github.com/libbpf/libbpf/archive/refs/tags/v${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc linux-headers"
 
+PKG_JOB_PRIORITY=15
+
 FLAG_PREPACKAGED=1
 
 build() {

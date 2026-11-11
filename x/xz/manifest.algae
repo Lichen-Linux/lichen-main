@@ -2,6 +2,8 @@ PKG_NAME="xz"
 PKG_VER=$(git ls-remote --tags --refs "https://git.tukaani.org/xz.git" | awk -F/ '{print $NF}' | grep -E -v '(beta|alpha)' | sort -V | tail -n 1)
 PKG_URL="https://git.tukaani.org/xz.git"
 
+PKG_JOB_PRIORITY=15
+
 MAKE_DEPENDS="glibc"
 
 FLAG_GIT=1

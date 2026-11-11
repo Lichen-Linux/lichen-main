@@ -3,6 +3,8 @@ PKG_VER=$(git ls-remote --tags --refs "https://github.com/openssl/openssl.git" |
 PKG_URL="https://github.com/openssl/openssl.git"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=60
+
 FLAG_GIT=1
 
 build() {

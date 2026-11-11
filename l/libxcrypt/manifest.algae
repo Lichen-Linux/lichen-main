@@ -3,6 +3,8 @@ PKG_VER=$(git ls-remote --tags --refs "https://github.com/besser82/libxcrypt.git
 PKG_URL="https://github.com/besser82/libxcrypt.git"
 MAKE_DEPENDS="glibc"
 
+PKG_JOB_PRIORITY=15
+
 FLAG_GIT=1
 
 build() {
