@@ -3,7 +3,7 @@ PKG_PRETTY="Linux Headers"
 PKG_DESC="Linux kernel UAPI headers"
 KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP 'v[0-9].x' | sort -V | tail -n 1)
 PKG_VER=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/" | grep -oP 'linux-[0-9+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/linux-//;s/\.tar.xz//' | sort -V | tail -n 1)
-PKG_URL="https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/linux-${PKG_VER}.tar.xz"
+PKG_URL="https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/linux-${PKG_VER}.tar.xz"
 MAKE_DEPENDS=""
 
 PKG_JOB_PRIORITY=100 # Again, like glibc, this is literally the first package built so why not 100%
