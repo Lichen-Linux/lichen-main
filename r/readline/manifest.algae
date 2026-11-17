@@ -1,5 +1,4 @@
 PKG_NAME="readline"
-PKG_VER=$(curl -s "https://ftp.gnu.org/gnu/readline/" | grep -oP 'readline-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.gz' | sed 's/readline-//;s/\.tar\.gz//' | sort -V | tail -n 1)
 PKG_URL="https://ftp.gnu.org/gnu/readline/readline-${PKG_VER}.tar.gz"
 MAKE_DEPENDS="glibc ncurses"
 

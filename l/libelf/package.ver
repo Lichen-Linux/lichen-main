@@ -1,0 +1,1 @@
+LATEST_TAG=$(curl -s https://sourceware.org/elfutils/ftp/ | grep -oP '[0-9]+\.[0-9]+' | sort -V | tail -n 1)

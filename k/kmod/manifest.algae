@@ -1,5 +1,4 @@
 PKG_NAME="kmod"
-PKG_VER=$(curl -s https://www.kernel.org/pub/linux/utils/kernel/kmod/ | grep -oP 'kmod-\K[0-9]+(\.[0-9]+)?' | sort -V | tail -n 1)
 PKG_URL="https://www.kernel.org/pub/linux/utils/kernel/kmod/kmod-${PKG_VER}.tar.xz"
 MAKE_DEPENDS="glibc"
 

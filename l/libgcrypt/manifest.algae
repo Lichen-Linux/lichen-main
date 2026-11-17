@@ -1,5 +1,4 @@
 PKG_NAME="libgcrypt"
-PKG_VER=$(curl -s https://gnupg.org/ftp/gcrypt/libgcrypt/ | grep -oP 'libgcrypt-\K[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)
 PKG_URL="https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-${PKG_VER}.tar.bz2"
 MAKE_DEPENDS="glibc libgpg-error"
 

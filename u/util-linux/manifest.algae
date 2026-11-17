@@ -1,7 +1,6 @@
 PKG_NAME="util-linux"
 PKG_PRETTY="util-linux"
 PKG_DESC="Linux utilities"
-PKG_VER=$(git ls-remote --tags --refs "https://github.com/util-linux/util-linux.git" | awk -F/ '{print $NF}' | grep -E -v '(devel)' | sort -V | tail -n 1)
 PKG_URL="https://github.com/util-linux/util-linux.git"
 
 PKG_JOB_PRIORITY=25

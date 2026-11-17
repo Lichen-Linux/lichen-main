@@ -1,0 +1,1 @@
+LATEST_TAG=$(git ls-remote --tags --refs "$PKG_URL" | awk -F/ '{print $NF}' | sort -V | tail -n 1)

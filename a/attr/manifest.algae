@@ -1,7 +1,6 @@
 PKG_NAME="attr"
 PKG_PRETTY="attr"
 PKG_DESC="Commands for Manipulating Filesystem Extended Attributes"
-PKG_VER=$(git ls-remote --tags --refs "https://github.com/GitMirroring/attr.git" | awk -F/ '{print $NF}' | tail -n 1)
 PKG_URL="https://github.com/GitMirroring/attr.git"
 PKG_LICENSE="gpl-v2+"
 PKG_MAINTAINER="so4neet"

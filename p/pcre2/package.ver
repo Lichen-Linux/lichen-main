@@ -1,0 +1,1 @@
+LATEST_TAG=$(curl -s https://api.github.com/repos/PCRE2Project/pcre2/releases/latest | grep -oP '"tag_name":\s*"pcre2-\K[^"]+')

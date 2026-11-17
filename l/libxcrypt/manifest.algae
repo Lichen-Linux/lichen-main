@@ -1,5 +1,4 @@
 PKG_NAME="libxcrypt"
-PKG_VER=$(git ls-remote --tags --refs "https://github.com/besser82/libxcrypt.git" | awk -F/ '{print $NF}' | sort -V | tail -n 1)
 PKG_URL="https://github.com/besser82/libxcrypt.git"
 MAKE_DEPENDS="glibc"
 

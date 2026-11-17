@@ -1,5 +1,4 @@
 PKG_NAME="ncurses"
-PKG_VER=$(git ls-remote --tags --refs "https://github.com/mirror/ncurses.git" | awk -F/ '{print $NF}' | tail -n 1)
 PKG_URL="https://github.com/mirror/ncurses.git"
 MAKE_DEPENDS="glibc"
 
