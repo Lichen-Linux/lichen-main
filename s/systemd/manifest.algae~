@@ -1,7 +1,7 @@
 PKG_NAME="systemd"
 PKG_PRETTY="systemd"
 PKG_DESC="Core Init System and Libraries"
-PKG_VER="v262.1"
+LATEST_TAG="v262.1"
 PKG_URL="https://github.com/systemd/systemd.git"
 
 BUILD_DEPENDS="glibc-libbundle linux-headers-libbundle libcap-libbundle util-linux-libbundle kmod-libbundle libelf-libbundle libbpf-libbundle libgcrypt-libbundle pcre2-libbundle libidn2-libbundle lz4-libbundle zstd-libbundle zlib-libbundle"
@@ -13,9 +13,9 @@ FLAG_COREPACKAGE=1
 
 update() {
     latest_tag=$(git ls-remote --tags --refs "$PKG_URL" | awk -F/ '{print $NF}' | sort -V | tail -n 1)
-    if [ -n "$latest_tag" ] && [ "$latest_tag" != "$PKG_VER" ]; then
+    if [ -n "$latest_tag" ] && [ "$latest_tag" != "$LATEST_TAG" ]; then
        FLAG_OOD=1
-       sed -i "s/^PKG_VER=.*/PKG_VER=\"$latest_tag\"/" "$ST_PATH"
+       sed -i "s/^LATEST_TAG=.*/LATEST_TAG=\"$latest_tag\"/" "$ST_PATH"
     fi
 }
 
@@ -26,7 +26,7 @@ build() {
     export CPPFLAGS="-isystem ${SHELLTON_SYSLIB_DIR}/include"
     export LDFLAGS="-L${SHELLTON_SYSLIB_DIR}/lib -L${SHELLTON_SYSLIB_DIR}/lib64"
 
-    branch_ver=$(echo "$PKG_VER" | cut -d '.' -f1)
+    branch_ver=$(echo "$LATEST_TAG" | cut -d '.' -f1)
 
     git checkout ${branch_ver}-stable
 
@@ -44,9 +44,9 @@ build() {
         --prefix=/usr
 	--sysconfdir=/etc
 	--localstatedir=/var
-        -Dversion-tag="${PKG_VER}-LiraOS"
+        -Dversion-tag="${LATEST_TAG}-LiraOS"
         -Dvcs-tag=false
-        -Dshared-lib-tag="${PKG_VER}"
+        -Dshared-lib-tag="${LATEST_TAG}"
         -Dmode=release
         -Dapparmor=disabled
         -Dselinux=disabled
@@ -66,7 +66,7 @@ build() {
         -Drpmmacrosdir=no
         -Dsbat-distro='lira-os'
         -Dsbat-distro-summary='Lira OS'
-        -Dsbat-distro-version="${PKG_VER}"
+        -Dsbat-distro-version="${LATEST_TAG}"
         -Dsbat-distro-pkgname="${PKG_NAME}"
 	-Dwerror=false
     )

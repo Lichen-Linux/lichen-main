@@ -16,7 +16,7 @@ build() {
     export CPPFLAGS="-isystem ${SHELLTON_SYSLIB_DIR}/include"
     export LDFLAGS="-L${SHELLTON_SYSLIB_DIR}/lib -L${SHELLTON_SYSLIB_DIR}/lib64"
 
-    branch_ver=$(echo "$PKG_VER" | cut -d '.' -f1)
+    branch_ver=$(echo "$LATEST_TAG" | cut -d '.' -f1)
 
     git checkout ${branch_ver}-stable
 
@@ -34,9 +34,9 @@ build() {
         --prefix=/usr
 	--sysconfdir=/etc
 	--localstatedir=/var
-        -Dversion-tag="${PKG_VER}-LiraOS"
+        -Dversion-tag="${LATEST_TAG}-LiraOS"
         -Dvcs-tag=false
-        -Dshared-lib-tag="${PKG_VER}"
+        -Dshared-lib-tag="${LATEST_TAG}"
         -Dmode=release
         -Dapparmor=disabled
         -Dselinux=disabled
@@ -56,7 +56,7 @@ build() {
         -Drpmmacrosdir=no
         -Dsbat-distro='lira-os'
         -Dsbat-distro-summary='Lira OS'
-        -Dsbat-distro-version="${PKG_VER}"
+        -Dsbat-distro-version="${LATEST_TAG}"
         -Dsbat-distro-pkgname="${PKG_NAME}"
 	-Dwerror=false
     )
