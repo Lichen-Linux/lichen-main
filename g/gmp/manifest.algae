@@ -21,7 +21,7 @@ build() {
 	--enable-cxx
 	--disable-static
     )
-    git checkout "${PKG_VER}"	# Needed for automake
+    git checkout "${LATEST_TAG}"	# Needed for automake
     ./.bootstrap
     CC="gcc -std=gnu17" ./configure "${_build_options[@]}"
     make -j$PKG_THREADS

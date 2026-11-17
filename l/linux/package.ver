@@ -1,1 +1,2 @@
+KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP 'v[0-9].x' | sort -V | tail -n 1)
 LATEST_TAG=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/" | grep -oP 'linux-[0-9+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/linux-//;s/\.tar.xz//' | sort -V | tail -n 1)

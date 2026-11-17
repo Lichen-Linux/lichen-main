@@ -1,7 +1,7 @@
 PKG_NAME="coreutils"
 PKG_PRETTY="coreutils"
 PKG_DESC="Basic file, shell and text manipulation utilities"
-PKG_URL="https://ftp.gnu.org/gnu/coreutils/coreutils-${PKG_VER}.tar.gz"
+PKG_URL="https://ftp.gnu.org/gnu/coreutils/coreutils-${LATEST_TAG}.tar.gz"
 PKG_LICENSE="gpl-v3"
 PKG_MAINTAINER="so4neet"
 PKG_PROVIDES="cat comm df env fold join mkdir nl pathchk pwd sha1sum shuf stty test tsort users b2sum chgrp cp dir expand groups link mkfifo nohup pinky readlink sha224sum sleep sum timeout tty vdir base32 chmod csplit dircolors expr head ln mknod nproc pr realpath sha256sum sort sync touch uname wc base64 chown cut dirname factor hostid logname mktemp numfmt printenv rm sha384sum split tac tr unexpand who basename chroot date du false id ls mv od printf rmdir sha512sum stat tail true uniq whoami basenc cksum dd echo fmt install md5sum nice paste ptx seq shred stdbuf tee truncate unlink yes"

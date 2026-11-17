@@ -1,9 +1,9 @@
 PKG_NAME="linux"
 PKG_PRETTY="Linux"
 PKG_DESC="Linux Kernel"
-PKG_VER="7.3.1"
-KERNEL_SUBSTRING="${PKG_VER%%.*}.x"
-PKG_URL="https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/linux-${PKG_VER}.tar.xz"
+LATEST_TAG="7.3.1"
+KERNEL_SUBSTRING="${LATEST_TAG%%.*}.x"
+PKG_URL="https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/linux-${LATEST_TAG}.tar.xz"
 
 BUILD_DEPENDS="linux-headers-libbundle"
 
@@ -15,9 +15,9 @@ FLAG_COREPACKAGE=1
 update() {
     latest_tag=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/v${KERNEL_SUBSTRING}/" | grep -oP 'linux-[0-9+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/linux-//;s/\.tar\.xz//' | sort -V | tail -n 1)
     echo "Latest tagged release: $latest_tag"
-    if [ -n "$latest_tag" ] && [ "$latest_tag" != "$PKG_VER" ]; then
+    if [ -n "$latest_tag" ] && [ "$latest_tag" != "$LATEST_TAG" ]; then
        FLAG_OOD=1
-       sed -i "s/^PKG_VER=.*/PKG_VER=\"$latest_tag\"/" "$ST_PATH"
+       sed -i "s/^LATEST_TAG=.*/LATEST_TAG=\"$latest_tag\"/" "$ST_PATH"
     fi
 }
 

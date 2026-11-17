@@ -1,5 +1,5 @@
 PKG_NAME="zlib"
-PKG_URL="https://github.com/madler/zlib/releases/download/v${PKG_VER}/zlib-${PKG_VER}.tar.gz"
+PKG_URL="https://github.com/madler/zlib/releases/download/v${LATEST_TAG}/zlib-${LATEST_TAG}.tar.gz"
 
 PKG_JOB_PRIORITY=15
 

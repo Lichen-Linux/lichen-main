@@ -1,5 +1,5 @@
 PKG_NAME="lz4"
-PKG_URL="https://github.com/lz4/lz4/archive/refs/tags/v${PKG_VER}.tar.gz"
+PKG_URL="https://github.com/lz4/lz4/archive/refs/tags/v${LATEST_TAG}.tar.gz"
 MAKE_DEPENDS="glibc"
 
 PKG_JOB_PRIORITY=15

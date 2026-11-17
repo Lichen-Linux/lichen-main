@@ -1,7 +1,7 @@
 PKG_NAME="dracut"
 PKG_PRETTY="Dracut"
 PKG_DESC="Modular initramfs generation tool"
-PKG_URL="https://github.com/dracutdevs/dracut/archive/refs/tags/${PKG_VER}.tar.gz"
+PKG_URL="https://github.com/dracutdevs/dracut/archive/refs/tags/${LATEST_TAG}.tar.gz"
 PKG_LICENSE="gpl-v2"
 PKG_MAINTAINER="so4neet"
 PKG_PROVIDES="dracut dracut-catimages lsinitrd"

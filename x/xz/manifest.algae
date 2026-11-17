@@ -8,7 +8,7 @@ MAKE_DEPENDS="glibc"
 FLAG_GIT=1
 
 build() {
-    git checkout $PKG_VER
+    git checkout $LATEST_TAG
     _build_options=(
 	--disable-doc
     )

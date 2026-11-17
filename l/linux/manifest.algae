@@ -1,8 +1,7 @@
 PKG_NAME="linux"
 PKG_PRETTY="Linux"
 PKG_DESC="Linux Kernel"
-KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP 'v[0-9].x' | sort -V | tail -n 1)
-PKG_URL="https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/linux-${PKG_VER}.tar.xz"
+PKG_URL="https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/linux-${LATEST_TAG}.tar.xz"
 
 PKG_JOB_PRIORITY=80
 
@@ -22,7 +21,7 @@ build() {
     local KERNEL_REL
     KERNEL_REL="$(make kernelrelease)"
     make INSTALL_MOD_PATH="${PKG_DEST_DIR}" modules_install
-    cp arch/x86/boot/bzImage "${PKG_DEST_DIR}/boot/vmlinuz-$KERNEL_REL-lira"
+    cp arch/x86/boot/bzImage "${PKG_DEST_DIR}/boot/vmlinuz-$KERNEL_REL-lichen"
     local mod_dir="$PKG_DEST_DIR/lib/modules"
     if [ -d "$mod_dir" ]; then
       find "$mod_dir" -maxdepth 2 \( -name "build" -o -name "source" \) -delete

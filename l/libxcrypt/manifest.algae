@@ -7,7 +7,7 @@ PKG_JOB_PRIORITY=15
 FLAG_GIT=1
 
 build() {
-    git checkout $PKG_VER
+    git checkout $LATEST_TAG
     ./autogen.sh
     ./configure --prefix=/usr
     make -j$(nproc)

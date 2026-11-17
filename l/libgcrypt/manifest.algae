@@ -1,5 +1,5 @@
 PKG_NAME="libgcrypt"
-PKG_URL="https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-${PKG_VER}.tar.bz2"
+PKG_URL="https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-${LATEST_TAG}.tar.bz2"
 MAKE_DEPENDS="glibc libgpg-error"
 
 PKG_JOB_PRIORITY=15

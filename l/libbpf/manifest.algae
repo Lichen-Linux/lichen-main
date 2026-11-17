@@ -1,5 +1,5 @@
 PKG_NAME="libbpf"
-PKG_URL="https://github.com/libbpf/libbpf/archive/refs/tags/v${PKG_VER}.tar.gz"
+PKG_URL="https://github.com/libbpf/libbpf/archive/refs/tags/v${LATEST_TAG}.tar.gz"
 MAKE_DEPENDS="glibc linux-headers"
 
 PKG_JOB_PRIORITY=15
