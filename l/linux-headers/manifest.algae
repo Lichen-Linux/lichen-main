@@ -1,6 +1,7 @@
 PKG_NAME="linux-headers"
 PKG_PRETTY="Linux Headers"
 PKG_DESC="Linux kernel UAPI headers"
+KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP 'v[0-9].x' | sort -V | tail -n 1)
 PKG_URL="https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/linux-${LATEST_TAG}.tar.xz"
 MAKE_DEPENDS=""
 
