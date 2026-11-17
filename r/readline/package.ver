@@ -1,1 +1,1 @@
-LATEST_VER=$(curl -s "https://ftp.gnu.org/gnu/readline/" | grep -oP 'readline-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.gz' | sed 's/readline-//;s/\.tar\.gz//' | sort -V | tail -n 1)
+LATEST_TAG=$(curl -s "https://ftp.gnu.org/gnu/readline/" | grep -oP 'readline-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.gz' | sed 's/readline-//;s/\.tar\.gz//' | sort -V | tail -n 1)
