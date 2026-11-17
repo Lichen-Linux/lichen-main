@@ -1,16 +1,22 @@
 PKG_NAME="attr"
-# This should be https.git, however that stalls for git specifically. 
+PKG_PRETTY="attr"
+PKG_DESC="Commands for Manipulating Filesystem Extended Attributes"
 PKG_VER=$(git ls-remote --tags --refs "https://github.com/GitMirroring/attr.git" | awk -F/ '{print $NF}' | tail -n 1)
 PKG_URL="https://github.com/GitMirroring/attr.git"
-MAKE_DEPENDS="glibc"
-
-PKG_JOB_PRIORITY=25
+PKG_LICENSE="gpl-v2+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="attr getfattr setfattr libattr"
 
 FLAG_GIT=1
+
+MAKE_DEPENDS="glibc"
+DEPENDS=""
+
+PKG_JOB_PRIORITY=25
 
 build() {
     ./autogen.sh
     ./configure --prefix=/usr --libdir=/usr/lib --disable-static
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make install DESTDIR="${PKG_DEST_DIR}"
 }

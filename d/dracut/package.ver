@@ -1,0 +1,1 @@
+LATEST_TAG=PKG_VER=$(curl -s https://api.github.com/repos/dracutdevs/dracut/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')

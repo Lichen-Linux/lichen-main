@@ -1,14 +1,17 @@
 PKG_NAME="glibc"
 PKG_PRETTY="glibc"
 PKG_DESC="GNU C Library"
-PKG_VER=$(curl -s "https://ftp.gnu.org/gnu/libc/" | grep -oP 'glibc-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/glibc-//;s/\.tar\.xz//' | sort -V | tail -n 1)
 PKG_URL="https://ftp.gnu.org/gnu/libc/glibc-${PKG_VER}.tar.gz"
-
-PKG_JOB_PRIORITY=100 # This has to be built before everything else, so why not
-
-MAKE_DEPENDS="linux-headers"
+PKG_LICENSE="lgpl-v2+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="glibc"
 
 FLAG_PREPACKAGED=1
+
+MAKE_DEPENDS="linux-headers"
+DEPENDS=""
+
+PKG_JOB_PRIORITY=100 # This has to be built before everything else, so why not
 
 build() {
 
@@ -29,7 +32,7 @@ build() {
     ../configure "${_build_flags[@]}"
 
     # Build
-    make -j$(nproc)
+    make -j$PKG_THREADS
 
     # Move to dest
     make install DESTDIR="$PKG_DEST_DIR"

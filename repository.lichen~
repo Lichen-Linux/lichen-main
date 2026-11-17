@@ -1,6 +1,0 @@
-# Repository for Lichen Linux - [ MAIN ]
-
-REPO_ORG="Lichen"
-REPO_NAME="Main"
-
-REPO_SUPPORTED_ARCH=("x86_64")

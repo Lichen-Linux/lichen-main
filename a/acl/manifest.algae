@@ -1,15 +1,22 @@
 PKG_NAME="acl"
-PKG_VER=$(git ls-remote --tags --refs "https://github.com/GitMirroring/acl.git" | awk -F/ '{print $NF}' | sed 's/^v//' | tail -n 1)
+PKG_PRETTY="acl"
+PKG_DESC="Commands for manipulating POSIX Access Control Lists"
 PKG_URL="https://github.com/GitMirroring/acl.git"
+PKG_LICENSE="gpl-v2+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="libacl chacl getfacl setfacl"
+
+FLAG_GIT=1
+
 MAKE_DEPENDS="glibc attr"
+DEPENDS=""
 
 PKG_JOB_PRIORITY=25
 
-FLAG_GIT=1
 
 build() {
     ./autogen.sh
     ./configure --prefix=/usr --libdir=/usr/lib --disable-static
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make install DESTDIR="${PKG_DEST_DIR}"
 }

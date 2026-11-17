@@ -1,11 +1,18 @@
 PKG_NAME="gmp"
-PKG_VER=$(git ls-remote --tags --refs "https://github.com/gmp-mirror/gmp.git" | awk -F/ '{print $NF}' | grep -E -v '(rel|FUNKY)' | tail -n 1)
+PKG_PRETTY="gmp"
+PKG_DESC="GNU Multiple Precision Arithmetic Library"
 PKG_URL="https://github.com/gmp-mirror/gmp.git"
-MAKE_DEPENDS="glibc"
-
-PKG_JOB_PRIORITY=75
+PKG_LICENSE="gpl-v2"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="libgmp libgmpxx"
 
 FLAG_GIT=1
+
+
+MAKE_DEPENDS="glibc"
+DEPENDS=""
+
+PKG_JOB_PRIORITY=75
 
 build() {
     _build_options=(
@@ -17,6 +24,6 @@ build() {
     git checkout "${PKG_VER}"	# Needed for automake
     ./.bootstrap
     CC="gcc -std=gnu17" ./configure "${_build_options[@]}"
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make install DESTDIR="${PKG_DEST_DIR}"
 }

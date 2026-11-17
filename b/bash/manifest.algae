@@ -3,22 +3,27 @@ PKG_PRETTY="Bash"
 PKG_DESC="GNU Bourne Again SHell"
 PKG_VER=$(curl -s "https://ftp.gnu.org/gnu/bash/" | grep -oP 'bash-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.gz' | sed 's/bash-//;s/\.tar\.gz//' | sort -V | tail -n 1)
 PKG_URL="https://ftp.gnu.org/gnu/bash/bash-${PKG_VER}.tar.gz"
-MAKE_DEPENDS="glibc ncurses"
-
-PKG_JOB_PRIORITY=50
+PKG_LICENSE="gpl-v3+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="bash bashbug"
 
 FLAG_PREPACKAGED=1
+
+MAKE_DEPENDS="glibc ncurses"
+DEPENDS="ncurses"
+
+PKG_JOB_PRIORITY=50
 
 build() {
     
     _build_flags=(
-	--prefix="/opt/syspackages/${PKG_NAME}-${PKG_VER}"
+	--prefix="/usr"
 	--without-bash-malloc
     )
 
     ./configure "${_build_flags[@]}"
 
-    make -j$(nproc)
+    make -j$PKG_THREADS
 
     make install DESTDIR="$PKG_DEST_DIR"
 
