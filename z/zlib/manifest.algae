@@ -1,7 +1,7 @@
 PKG_NAME="zlib"
 PKG_URL="https://github.com/madler/zlib/releases/download/v${LATEST_TAG}/zlib-${LATEST_TAG}.tar.gz"
 
-PKG_JOB_PRIORITY=15
+PKG_JOB_PRIORITY=1
 
 MAKE_DEPENDS="glibc"
 
@@ -9,6 +9,6 @@ FLAG_PREPACKAGED=1
 
 build() {
     ./configure --prefix=/usr
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make DESTDIR="$PKG_DEST_DIR" install
 }

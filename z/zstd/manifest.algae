@@ -2,11 +2,11 @@ PKG_NAME="zstd"
 PKG_URL="https://github.com/meta/zstd/releases/download/v${LATEST_TAG}/zstd-${LATEST_TAG}.tar.gz"
 MAKE_DEPENDS="glibc"
 
-PKG_JOB_PRIORITY=15
+PKG_JOB_PRIORITY=1
 
 FLAG_PREPACKAGED=1
 
 build() {
-    make prefix=/usr
+    make prefix=/usr -j$PKG_THREADS
     make prefix=/usr DESTDIR="$PKG_DEST_DIR" install
 }

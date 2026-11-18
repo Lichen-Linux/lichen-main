@@ -3,7 +3,7 @@ PKG_PRETTY="util-linux"
 PKG_DESC="Linux utilities"
 PKG_URL="https://github.com/util-linux/util-linux.git"
 
-PKG_JOB_PRIORITY=25
+PKG_JOB_PRIORITY=4
 
 MAKE_DEPENDS="glibc"
 
@@ -26,6 +26,6 @@ build() {
     )
     ./autogen.sh
     ./configure "${_build_options[@]}"
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make install DESTDIR="$PKG_DEST_DIR"
 }

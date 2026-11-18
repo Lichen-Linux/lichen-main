@@ -1,7 +1,7 @@
 PKG_NAME="xz"
 PKG_URL="https://git.tukaani.org/xz.git"
 
-PKG_JOB_PRIORITY=15
+PKG_JOB_PRIORITY=1
 
 MAKE_DEPENDS="glibc"
 
@@ -15,6 +15,6 @@ build() {
 
     ./autogen.sh
     ./configure "${_build_options[@]}"
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make install DESTDIR="$PKG_DEST_DIR"
 }
