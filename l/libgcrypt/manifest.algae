@@ -2,7 +2,7 @@ PKG_NAME="libgcrypt"
 PKG_URL="https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-${LATEST_TAG}.tar.bz2"
 MAKE_DEPENDS="glibc libgpg-error"
 
-PKG_JOB_PRIORITY=1
+PKG_JOB_PRIORITY=8
 
 FLAG_PREPACKAGED=1
 

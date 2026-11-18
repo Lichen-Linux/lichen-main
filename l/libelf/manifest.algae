@@ -2,7 +2,7 @@ PKG_NAME="libelf"
 PKG_URL="https://sourceware.org/elfutils/ftp/elfutils-latest.tar.bz2"
 MAKE_DEPENDS="glibc"
 
-PKG_JOB_PRIORITY=1
+PKG_JOB_PRIORITY=16
 
 FLAG_PREPACKAGED=1
 
