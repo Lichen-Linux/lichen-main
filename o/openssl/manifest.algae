@@ -9,6 +9,6 @@ FLAG_GIT=1
 build() {
     
     ./Configure --prefix=/usr --libdir=/lib --openssldir=/etc/ssl shared zlib-dynamic
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make install_sw DESTDIR="$PKG_DEST_DIR"
 }

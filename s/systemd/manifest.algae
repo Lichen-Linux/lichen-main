@@ -45,19 +45,19 @@ build() {
         -Dcompat-sysv-interfaces=false
         -Ddefault-dnssec=no
         -Ddefault-kill-user-processes=false
-        -Dfallback-hostname='lira-os'
+        -Dfallback-hostname='lichen'
         -Dntp-servers="${_timeservers[*]}"
         -Ddns-servers="${_nameservers[*]}"
         -Drpmmacrosdir=no
-        -Dsbat-distro='lira-os'
-        -Dsbat-distro-summary='Lira OS'
+        -Dsbat-distro='lichen'
+        -Dsbat-distro-summary='Lichen'
         -Dsbat-distro-version="${LATEST_TAG}"
         -Dsbat-distro-pkgname="${PKG_NAME}"
 	-Dwerror=false
     )
 
     # Compile systemd
-    meson setup --wipe build "${_meson_options[@]}"
+    meson setup --wipe build "${_meson_options[@]}" -Dc_thread_count=$PKG_THREADS
     meson compile -C build
     DESTDIR="$PKG_DEST_DIR" meson install -C build
 }
