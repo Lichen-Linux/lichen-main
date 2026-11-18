@@ -7,6 +7,6 @@ PKG_JOB_PRIORITY=1
 FLAG_PREPACKAGED=1
 
 build() {
-    make prefix=/usr libdir=/lib
+    make -j$PKG_THREADS prefix=/usr libdir=/lib
     make prefix=/usr libdir=/lib DESTDIR="$PKG_DEST_DIR" install
 }

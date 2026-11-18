@@ -11,6 +11,6 @@ build() {
         --prefix=/usr \
         --libdir=/usr/lib
 
-    make -j$(nproc)
+    make -j$PKG_THREADS
     make DESTDIR="$PKG_DEST_DIR" install
 }
