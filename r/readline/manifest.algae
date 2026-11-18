@@ -2,7 +2,7 @@ PKG_NAME="readline"
 PKG_URL="https://ftp.gnu.org/gnu/readline/readline-${LATEST_TAG}.tar.gz"
 MAKE_DEPENDS="glibc ncurses"
 
-PKG_JOB_PRIORITY=1
+PKG_JOB_PRIORITY=4
 
 FLAG_PREPACKAGED=1
 

@@ -1,5 +1,5 @@
 PKG_NAME="xz"
-PKG_URL="https://git.tukaani.org/xz.git"
+PKG_URL="https://github.com/tukaani-project/xz.git"
 
 PKG_JOB_PRIORITY=1
 

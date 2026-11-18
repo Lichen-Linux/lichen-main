@@ -3,7 +3,7 @@ PKG_PRETTY="util-linux"
 PKG_DESC="Linux utilities"
 PKG_URL="https://github.com/util-linux/util-linux.git"
 
-PKG_JOB_PRIORITY=4
+PKG_JOB_PRIORITY=8
 
 MAKE_DEPENDS="glibc"
 
