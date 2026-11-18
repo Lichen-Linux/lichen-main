@@ -2,7 +2,7 @@ PKG_NAME="libbpf"
 PKG_URL="https://github.com/libbpf/libbpf/archive/refs/tags/v${LATEST_TAG}.tar.gz"
 MAKE_DEPENDS="glibc linux-headers"
 
-PKG_JOB_PRIORITY=15
+PKG_JOB_PRIORITY=1
 
 FLAG_PREPACKAGED=1
 

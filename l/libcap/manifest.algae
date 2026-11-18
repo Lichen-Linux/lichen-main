@@ -2,7 +2,7 @@ PKG_NAME="libcap"
 PKG_URL="https://git.kernel.org/pub/scm/libs/libcap/libcap.git"
 MAKE_DEPENDS="glibc"
 
-PKG_JOB_PRIORITY=15
+PKG_JOB_PRIORITY=1
 
 FLAG_GIT=1
 

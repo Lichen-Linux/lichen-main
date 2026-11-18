@@ -11,7 +11,7 @@ FLAG_PREPACKAGED=1
 MAKE_DEPENDS="linux-headers"
 DEPENDS=""
 
-PKG_JOB_PRIORITY=100 # This has to be built before everything else, so why not
+PKG_JOB_PRIORITY=$LICHEN_MAX_JOBS # This has to be built before everything else, so why not
 
 build() {
 

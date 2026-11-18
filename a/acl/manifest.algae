@@ -11,7 +11,7 @@ FLAG_GIT=1
 MAKE_DEPENDS="glibc attr"
 DEPENDS=""
 
-PKG_JOB_PRIORITY=25
+PKG_JOB_PRIORITY=1
 
 
 build() {

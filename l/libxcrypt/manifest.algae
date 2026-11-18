@@ -2,7 +2,7 @@ PKG_NAME="libxcrypt"
 PKG_URL="https://github.com/besser82/libxcrypt.git"
 MAKE_DEPENDS="glibc"
 
-PKG_JOB_PRIORITY=15
+PKG_JOB_PRIORITY=1
 
 FLAG_GIT=1
 

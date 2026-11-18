@@ -2,7 +2,7 @@ PKG_NAME="libgpg-error"
 PKG_URL="https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-${LATEST_TAG}.tar.bz2"
 MAKE_DEPENDS="glibc"
 
-PKG_JOB_PRIORITY=15
+PKG_JOB_PRIORITY=1
 
 FLAG_PREPACKAGED=1
 

@@ -5,7 +5,7 @@ KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP
 PKG_URL="https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/linux-${LATEST_TAG}.tar.xz"
 MAKE_DEPENDS=""
 
-PKG_JOB_PRIORITY=100 # Again, like glibc, this is literally the first package built so why not 100%
+PKG_JOB_PRIORITY=$LICHEN_MAX_JOBS # Again, like glibc, this is literally the first package built so why not 100%
 
 FLAG_PREPACKAGED=1
 
