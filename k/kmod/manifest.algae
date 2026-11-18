@@ -16,6 +16,6 @@ build() {
   )
   
   ./configure "${_build_options[@]}"
-  make -j$(nproc)
+  make -j$PKG_THREADS
   make DESTDIR="$PKG_DEST_DIR" install
 }

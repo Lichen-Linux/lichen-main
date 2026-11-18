@@ -3,7 +3,7 @@ PKG_PRETTY="systemd"
 PKG_DESC="Core Init System and Libraries"
 PKG_URL="https://github.com/systemd/systemd.git"
 
-PKG_JOB_PRIORITY=16
+PKG_JOB_PRIORITY=8
 
 MAKE_DEPENDS="glibc linux-headers libcap util-linux kmod libelf libbpf libgcrypt pcre2 libidn2 lz4 zstd zlib"
 

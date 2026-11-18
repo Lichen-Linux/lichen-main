@@ -11,7 +11,7 @@ FLAG_GIT=1
 MAKE_DEPENDS="glibc"
 DEPENDS=""
 
-PKG_JOB_PRIORITY=1
+PKG_JOB_PRIORITY=4
 
 build() {
     ./autogen.sh

@@ -11,7 +11,7 @@ FLAG_PREPACKAGED=1
 MAKE_DEPENDS="glibc acl attr ncurses gmp readline openssl"
 DEPENDS="libcap zlib zstd libcrypto acl attr gmp"
 
-PKG_JOB_PRIORITY=16
+PKG_JOB_PRIORITY=12
 
 build() {
     build_flags=(

@@ -12,7 +12,7 @@ FLAG_GIT=1
 MAKE_DEPENDS="glibc"
 DEPENDS=""
 
-PKG_JOB_PRIORITY=4
+PKG_JOB_PRIORITY=8
 
 build() {
     _build_options=(
