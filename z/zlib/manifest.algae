@@ -1,7 +1,7 @@
 PKG_NAME="zlib"
 PKG_URL="https://github.com/madler/zlib/releases/download/v${LATEST_TAG}/zlib-${LATEST_TAG}.tar.gz"
 
-PKG_JOB_PRIORITY=1
+PKG_JOB_PRIORITY=2
 
 MAKE_DEPENDS="glibc"
 

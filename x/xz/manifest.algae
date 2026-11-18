@@ -1,7 +1,7 @@
 PKG_NAME="xz"
 PKG_URL="https://github.com/tukaani-project/xz.git"
 
-PKG_JOB_PRIORITY=1
+PKG_JOB_PRIORITY=4
 
 MAKE_DEPENDS="glibc"
 
