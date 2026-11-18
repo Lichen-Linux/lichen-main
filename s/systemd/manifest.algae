@@ -11,11 +11,6 @@ FLAG_GIT=1
 
 build() {
 
-    export PKG_CONFIG_LIBDIR="${SHELLTON_SYSLIB_DIR}/lib/pkgconfig:${SHELLTON_SYSLIB_DIR}/lib64/pkgconfig"
-    export CFLAGS="-isystem ${SHELLTON_SYSLIB_DIR}/include"
-    export CPPFLAGS="-isystem ${SHELLTON_SYSLIB_DIR}/include"
-    export LDFLAGS="-L${SHELLTON_SYSLIB_DIR}/lib -L${SHELLTON_SYSLIB_DIR}/lib64"
-
     branch_ver=$(echo "$LATEST_TAG" | cut -d '.' -f1)
 
     git checkout ${branch_ver}-stable
@@ -34,7 +29,7 @@ build() {
         --prefix=/usr
 	--sysconfdir=/etc
 	--localstatedir=/var
-        -Dversion-tag="${LATEST_TAG}-LiraOS"
+        -Dversion-tag="${LATEST_TAG}-Lichen"
         -Dvcs-tag=false
         -Dshared-lib-tag="${LATEST_TAG}"
         -Dmode=release

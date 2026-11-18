@@ -7,9 +7,8 @@ PKG_JOB_PRIORITY=15
 FLAG_GIT=1
 
 build() {
-    git checkout $LATEST_TAG
     ./autogen.sh
-    ./configure --prefix=/usr
-    make -j$(nproc)
+    ./configure --prefix=/usr --disable-werror
+    make -j$PKG_THREADS
     make DESTDIR="$PKG_DEST_DIR" install
 }
