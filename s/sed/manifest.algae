@@ -24,6 +24,8 @@ _use_gnu_mirror() {
 }
 
 build() {
+    _use_gnu_mirror
+
     ./bootstrap
     _build_flags=(
         --prefix="/usr"
