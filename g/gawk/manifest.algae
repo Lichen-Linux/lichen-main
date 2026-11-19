@@ -6,6 +6,8 @@ PKG_LICENSE="gpl-v3+"
 PKG_MAINTAINER="so4neet"
 PKG_PROVIDES="awk gawk"
 
+FLAG_GIT=1
+
 MAKE_DEPENDS="glibc readline"
 DEPENDS="glibc readline"
 
