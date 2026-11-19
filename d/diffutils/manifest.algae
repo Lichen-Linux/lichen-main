@@ -14,6 +14,7 @@ DEPENDS="glibc"
 PKG_JOB_PRIORITY=2
 
 build() {
+    ./bootstrap
     _build_flags=(
         --prefix="/usr"
         --disable-nls
