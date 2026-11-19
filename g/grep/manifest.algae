@@ -13,9 +13,21 @@ DEPENDS="glibc pcre2"
 
 PKG_JOB_PRIORITY=2
 
+_use_gnu_mirror() {
+    export GIT_CONFIG_COUNT=3
+    export GIT_CONFIG_KEY_0="url.https://github.com/GitMirroring/.insteadOf"
+    export GIT_CONFIG_VALUE_0="https://git.savannah.gnu.org/git/"
+    export GIT_CONFIG_KEY_1="url.https://github.com/GitMirroring/.insteadOf"
+    export GIT_CONFIG_VALUE_1="git://git.savannah.gnu.org/"
+    export GIT_CONFIG_KEY_2="url.https://github.com/GitMirroring/.insteadOf"
+    export GIT_CONFIG_VALUE_2="https://git.sv.gnu.org/git/"
+}
+
 build() {
     # Avoid warnings from egrep/fgrep wrapper scripts on newer releases
     sed -i "s/echo/#echo/" src/egrep.sh
+
+    _use_gnu_mirror
 
     ./bootstrap
     _build_flags=(
