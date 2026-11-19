@@ -1,0 +1,32 @@
+PKG_NAME="gawk"
+PKG_PRETTY="GNU Awk"
+PKG_DESC="Text processing language."
+PKG_URL="https://github.com/GitMirroring/gawk.git"
+PKG_LICENSE="gpl-v3+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="awk gawk"
+
+MAKE_DEPENDS="glibc readline"
+DEPENDS="glibc readline"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    # Don't install the extras directory
+    sed -i 's/extras//' Makefile.in
+
+    _build_flags=(
+        --prefix="/usr"
+        --sysconfdir="/etc"
+        --localstatedir="/var"
+        --disable-nls
+        --without-mpfr
+    )
+    ./configure "${_build_flags[@]}"
+
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+
+    # Provide the "awk" name
+    ln -sf gawk "$PKG_DEST_DIR/usr/bin/awk"
+}

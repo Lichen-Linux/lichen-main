@@ -1,0 +1,1 @@
+LATEST_TAG=$(curl -s "https://dbus.freedesktop.org/releases/dbus/" | grep -oP 'dbus-[0-9]+\.[0-9]*[02468]\.[0-9]+\.tar\.xz' | sed 's/dbus-//;s/\.tar\.xz//' | sort -V | tail -n 1)

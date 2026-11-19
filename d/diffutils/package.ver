@@ -1,0 +1,1 @@
+LATEST_TAG=$(curl -s "https://ftp.gnu.org/gnu/diffutils/" | grep -oP 'diffutils-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/diffutils-//;s/\.tar\.xz//' | sort -V | tail -n 1)

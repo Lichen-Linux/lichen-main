@@ -1,0 +1,27 @@
+PKG_NAME="dosfstools"
+PKG_PRETTY="dosfstools"
+PKG_DESC="FAT filesystem utilities."
+PKG_URL="https://github.com/dosfstools/dosfstools.git"
+PKG_LICENSE="gpl-v3+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="mkfs.fat fsck.fat fatlabel mkfs.vfat fsck.vfat"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc"
+DEPENDS="glibc"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    _build_flags=(
+        --prefix="/usr"
+        --sbindir="/usr/sbin"
+        --enable-compat-symlinks
+        --without-udev
+    )
+    ./configure "${_build_flags[@]}"
+
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+}

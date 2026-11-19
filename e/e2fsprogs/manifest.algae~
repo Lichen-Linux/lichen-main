@@ -1,0 +1,35 @@
+PKG_NAME="e2fsprogs"
+PKG_PRETTY="e2fsprogs"
+PKG_DESC="Ext2/3/4 filesystem utilities."
+PKG_URL="https://e2fsprogs.sourceforge.net/"
+PKG_LICENSE="gpl-v2"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="mke2fs e2fsck fsck.ext4 mkfs.ext4 tune2fs resize2fs libext2fs.so libe2p.so libcom_err.so"
+
+MAKE_DEPENDS="glibc util-linux"
+DEPENDS="glibc util-linux"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    mkdir -p build
+    cd build
+
+    # util-linux provides libblkid, libuuid and fsck, so disable e2fsprogs' copies
+    _build_flags=(
+        --prefix="/usr"
+        --sysconfdir="/etc"
+        --enable-elf-shlibs
+        --disable-libblkid
+        --disable-libuuid
+        --disable-uuidd
+        --disable-fsck
+        --disable-nls
+    )
+    ../configure "${_build_flags[@]}"
+
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+
+    rm -f "$PKG_DEST_DIR"/usr/lib/{libcom_err,libe2p,libext2fs,libss}.a
+}

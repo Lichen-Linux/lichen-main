@@ -1,0 +1,45 @@
+PKG_NAME="shadow"
+PKG_PRETTY="Shadow"
+PKG_DESC="Password and account management tools (passwd, useradd, su, etc)."
+PKG_URL="https://github.com/shadow-maint/shadow.git"
+PKG_LICENSE="bsd-3-clause"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="passwd useradd usermod userdel groupadd chpasswd pwconv grpconv su newgrp"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc acl attr libxcrypt linux-pam"
+DEPENDS="glibc acl attr libxcrypt linux-pam"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    # util-linux and coreutils provide these, so don't install shadow's versions
+    sed -i 's/groups$(EXEEXT) //' src/Makefile.in
+    find man -name Makefile.in -exec sed -i 's/groups\.1 / /' {} \; 2>/dev/null || true
+
+    _build_flags=(
+        --prefix="/usr"
+        --sysconfdir="/etc"
+        --disable-static
+        --disable-man
+        --with-bcrypt
+        --with-yescrypt
+        --with-libpam
+        --without-libbsd
+        --without-selinux
+        --with-group-name-max-length=32
+    )
+    ./configure "${_build_flags[@]}"
+
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR" exec_prefix=/usr
+
+    # Use yescrypt and /var/mail if this release ships a login.defs
+    if [ -f "$PKG_DEST_DIR/etc/login.defs" ]; then
+        sed -e 's:^#\?ENCRYPT_METHOD.*:ENCRYPT_METHOD YESCRYPT:' \
+            -e 's:/var/spool/mail:/var/mail:' \
+            -e '/PATH=/{s@/sbin:@@;s@/bin:@@}' \
+            -i "$PKG_DEST_DIR/etc/login.defs"
+    fi
+}

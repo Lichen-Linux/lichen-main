@@ -1,0 +1,25 @@
+PKG_NAME="iproute2"
+PKG_PRETTY="iproute2"
+PKG_DESC="Networking utilities"
+PKG_URL="https://github.com/iproute2/iproute2.git"
+PKG_LICENSE="gpl-v2+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="ip ss tc bridge"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc libbpf libelf libcap zlib"
+DEPENDS="glibc libbpf libelf libcap zlib"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    # arpd needs Berkeley DB, which we don't have
+    sed -i /ARPD/d Makefile
+    rm -f man/man8/arpd.8
+
+    ./configure
+
+    make -j$PKG_THREADS NETNS_RUN_DIR=/run/netns
+    make install DESTDIR="$PKG_DEST_DIR" SBINDIR=/usr/sbin
+}

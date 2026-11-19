@@ -1,0 +1,27 @@
+PKG_NAME="cpio"
+PKG_PRETTY="cpio"
+PKG_DESC="Copies files between archives and directories."
+PKG_URL="https://github.com/GitMirroring/cpio.git"
+PKG_LICENSE="gpl-v3"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="cpio"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc"
+DEPENDS=""
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    _build_flags=(
+	--prefix="/usr"
+	--disable-nls
+	--enable-mt
+        --with-rmt=/usr/libexec/rmt
+    )
+    ./configure "${_build_flags[@]}"
+
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+}

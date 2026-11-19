@@ -1,0 +1,25 @@
+PKG_NAME="sed"
+PKG_PRETTY="sed"
+PKG_DESC="Stream editor."
+PKG_URL="https://github.com/GitMirroring/sed.git"
+PKG_LICENSE="gpl-v3+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="sed"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc acl attr"
+DEPENDS="glibc acl attr"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    _build_flags=(
+        --prefix="/usr"
+        --disable-nls
+    )
+    ./configure "${_build_flags[@]}"
+
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+}

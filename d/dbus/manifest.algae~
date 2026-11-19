@@ -1,0 +1,39 @@
+PKG_NAME="dbus"
+PKG_PRETTY="D-Bus"
+PKG_DESC="Message bus system"
+PKG_URL="https://www.freedesktop.org/wiki/Software/dbus/"
+PKG_LICENSE="gpl-v2+"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="libdbus-1.so dbus-daemon dbus-send dbus-uuidgen"
+
+MAKE_DEPENDS="glibc expat systemd libcap"
+DEPENDS="glibc expat systemd libcap"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    _build_flags=(
+        --prefix="/usr"
+        --sysconfdir="/etc"
+        --localstatedir="/var"
+        --buildtype="release"
+        -Dsystemd=enabled
+        -Dx11_autolaunch=disabled
+        -Dselinux=disabled
+        -Dapparmor=disabled
+        -Dlibaudit=disabled
+        -Ddoxygen_docs=disabled
+        -Dxml_docs=disabled
+        -Dducktype_docs=disabled
+        -Dqt_help=disabled
+        -Dmodular_tests=disabled
+    )
+    meson setup build "${_build_flags[@]}"
+
+    ninja -C build -j$PKG_THREADS
+    DESTDIR="$PKG_DEST_DIR" ninja -C build install
+
+    # Share the machine-id with systemd
+    install -dm755 "$PKG_DEST_DIR/var/lib/dbus"
+    ln -sf /etc/machine-id "$PKG_DEST_DIR/var/lib/dbus/machine-id"
+}

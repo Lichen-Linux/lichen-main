@@ -1,0 +1,1 @@
+LATEST_TAG=$(curl -s "https://ftp.gnu.org/gnu/sed/" | grep -oP 'sed-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.xz' | sed 's/sed-//;s/\.tar\.xz//' | sort -V | tail -n 1)

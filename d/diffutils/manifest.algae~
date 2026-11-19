@@ -1,0 +1,23 @@
+PKG_NAME="diffutils"
+PKG_PRETTY="diffutils"
+PKG_DESC="File comparison utilities."
+PKG_URL="https://github.com/GitMirroring/diffutils.git"
+PKG_LICENSE="gpl-v3+"
+PKG_MAINTAINER=""
+PKG_PROVIDES="diff cmp diff3 sdiff"
+
+MAKE_DEPENDS="glibc"
+DEPENDS="glibc"
+
+PKG_JOB_PRIORITY=2
+
+build() {
+    _build_flags=(
+        --prefix="/usr"
+        --disable-nls
+    )
+    ./configure "${_build_flags[@]}"
+
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+}
