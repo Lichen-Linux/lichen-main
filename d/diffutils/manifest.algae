@@ -6,6 +6,8 @@ PKG_LICENSE="gpl-v3+"
 PKG_MAINTAINER="so4neet"
 PKG_PROVIDES="diff cmp diff3 sdiff"
 
+FLAG_GIT=1
+
 MAKE_DEPENDS="glibc"
 DEPENDS="glibc"
 
