@@ -17,6 +17,7 @@ build() {
     # Avoid warnings from egrep/fgrep wrapper scripts on newer releases
     sed -i "s/echo/#echo/" src/egrep.sh
 
+    ./bootstrap
     _build_flags=(
         --prefix="/usr"
         --disable-nls
