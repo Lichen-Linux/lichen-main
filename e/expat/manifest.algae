@@ -14,7 +14,7 @@ DEPENDS="glibc"
 PKG_JOB_PRIORITY=2
 
 build() {
-    ./bootstrap
+    cd expat
     _build_flags=(
         --prefix="/usr"
         --disable-static
@@ -22,7 +22,7 @@ build() {
         --without-examples
         --without-tests
     )
-    ./configure "${_build_flags[@]}"
+    ./buildconf.sh "${_build_flags[@]}"
 
     make -j$PKG_THREADS
     make install DESTDIR="$PKG_DEST_DIR"
