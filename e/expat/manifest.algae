@@ -22,7 +22,8 @@ build() {
         --without-examples
         --without-tests
     )
-    ./buildconf.sh "${_build_flags[@]}"
+    ./buildconf.sh
+    ./configure "${_build_flags[@]}"
 
     make -j$PKG_THREADS
     make install DESTDIR="$PKG_DEST_DIR"
