@@ -23,6 +23,10 @@ build() {
 	--disable-su
 	--disable-sulogin
 	--disable-login
+	--disable-runuser
+	--disable-chfn-chsh
+	--disable-newgrp
+	--disable-nologin
     )
     ./autogen.sh
     ./configure "${_build_options[@]}"

@@ -21,8 +21,6 @@ _use_gnu_mirror() {
     export GIT_CONFIG_VALUE_1="git://git.savannah.gnu.org/"
     export GIT_CONFIG_KEY_2="url.https://github.com/GitMirroring/.insteadOf"
     export GIT_CONFIG_VALUE_2="https://git.sv.gnu.org/git/"
-
-
 }
 
 build() {

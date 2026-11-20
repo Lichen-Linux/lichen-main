@@ -9,7 +9,7 @@ PKG_PROVIDES="dracut dracut-catimages lsinitrd"
 FLAG_PREPACKAGED=1
 
 MAKE_DEPENDS="glibc kmod util-linux linux asciidoc"
-DEPENDS=""
+DEPENDS="bash coreutils kmod util-linux systemd cpio findutils grep sed gawk diffutils xz zstd e2fsprogs dosfstools"
 
 PKG_JOB_PRIORITY=4
 

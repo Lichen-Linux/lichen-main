@@ -5,7 +5,7 @@ PKG_URL="https://github.com/systemd/systemd.git"
 
 PKG_JOB_PRIORITY=8
 
-MAKE_DEPENDS="glibc linux-headers libcap util-linux kmod libelf libbpf libgcrypt pcre2 libidn2 lz4 zstd zlib"
+MAKE_DEPENDS="glibc linux-headers linux-pam libcap util-linux kmod libelf libbpf libgcrypt pcre2 libidn2 lz4 zstd zlib"
 
 FLAG_GIT=1
 
@@ -33,6 +33,8 @@ build() {
         -Dvcs-tag=false
         -Dshared-lib-tag="${LATEST_TAG}"
         -Dmode=release
+	-Dpam=enabled
+	-Dpamconfdir=/etc/pam.d
         -Dapparmor=disabled
         -Dselinux=disabled
         -Dbootloader=enabled
