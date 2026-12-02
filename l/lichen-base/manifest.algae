@@ -10,7 +10,7 @@ MAKE_DEPENDS="cowsay"
 FLAG_GIT=1
 
 build() {    
-    tar -czf "$PKG_NAME".syspackage etc usr
-    cp "$PKG_NAME.syspackage" "$PKG_DEST_DIR"
-    echo "LiraOS!" | cowsay
+    mv "etc" "$PKG_DEST_DIR"
+    mv "usr" "$PKG_DEST_DIR"
+    echo "Lichen!" | cowsay
 }
