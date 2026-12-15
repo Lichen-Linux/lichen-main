@@ -9,6 +9,7 @@ FLAG_PREPACKAGED=1
 build() {
   _build_options=(
     --prefix=/usr
+    --sbindir=/usr/bin
     --libdir=/usr/lib
     --with-zstd
     --with-xz
