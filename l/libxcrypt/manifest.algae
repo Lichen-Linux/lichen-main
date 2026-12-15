@@ -7,8 +7,17 @@ PKG_JOB_PRIORITY=4
 FLAG_GIT=1
 
 build() {
+    _build_flags=(
+	--prefix=/usr
+	--libdir=/usr/lib
+	--enable-hashes=strong,glibc
+	--enable-obsolete-api=no
+	--disable-static
+	--disable-failure-tokens
+)
+
     ./autogen.sh
-    ./configure --prefix=/usr --disable-werror
+    ./configure "${_build_flags[@]}" 
     make -j$PKG_THREADS
     make DESTDIR="$PKG_DEST_DIR" install
 }
