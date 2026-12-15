@@ -14,7 +14,7 @@ DEPENDS=""
 PKG_JOB_PRIORITY=4
 
 build() {
-    local WORK="$PWD/work"
+    local WORK="${PKG_WORK_DIR}/work"
     local ROOTFS="$WORK/rootfs"
     local REPART_D="$WORK/repart.d"
 
@@ -65,6 +65,13 @@ linux    /vmlinuz-lichen
 options  root=PARTLABEL=LICHEN_ROOT rw console=ttyS0,115200 console=tty0
 EOF
 
+    mkdir -p "$ROOTFS/etc/pam.d"
+    cat > "$ROOTFS/etc/pam.d/login" <<'EOF'
+auth        sufficient        pam_unix.so nullok
+account     required          pam_unix.so
+session     required          pam_unix.so
+EOF
+    
     cat > "$REPART_D/10-esp.conf" <<'EOF'
 [Partition]
 Type=esp
@@ -86,6 +93,7 @@ CopyFiles=/
 ExcludeFiles=/boot
 EOF
 
+    chmod 600 "$ROOTFS/etc/shadow"
     # Build image
     rm -rf "$PKG_DEST_DIR/lichen.raw"
     systemd-repart --empty=create --size=auto --dry-run=no --definitions="$REPART_D" --root="$ROOTFS" --no-pager "$PKG_DEST_DIR/lichen.raw"
