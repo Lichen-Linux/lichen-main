@@ -12,13 +12,9 @@ FLAG_GIT=1
 build() {
     _build_options=(
 	--prefix=/usr
+	--bindir=/usr/bin
+	--sbindir=/usr/bin
 	--libdir=/usr/lib
-	--disable-all-programs
-	--enable-libmount
-	--enable-libblkid
-	--enable-libuuid
-	--enable-libfdisk
-	--enable-libsmartcols
 	--disable-wall
 	--disable-su
 	--disable-sulogin
