@@ -96,5 +96,5 @@ EOF
     chmod 600 "$ROOTFS/etc/shadow"
     # Build image
     rm -rf "$PKG_DEST_DIR/lichen.raw"
-    systemd-repart --empty=create --size=auto --dry-run=no --definitions="$REPART_D" --root="$ROOTFS" --no-pager "$PKG_DEST_DIR/lichen.raw"
+    unshare -r systemd-repart --empty=create --size=auto --dry-run=no --definitions="$REPART_D" --root="$ROOTFS" --no-pager "$PKG_DEST_DIR/lichen.raw"
 }
