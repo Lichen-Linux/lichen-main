@@ -23,11 +23,12 @@ build() {
 
     for pkg in $MAKE_DEPENDS; do
 	local pkg_archive
-	pkg_archive=$(ls "${LICHEN_PKG_DIR}/${pkg}"-*.lpkg 2>/dev/null | head -n 1)
+	pkg_archive=$(find "${LICHEN_PKG_DIR}" --maxdepth 1 -type f -regextype posix-extended -regex ".*/${pkg}-((${pkg}-)?v?[0-9].*)\.lpkg | sort -V | tail -n 1)
 	if [[ -z "$pkg_archive" ]]; then
 	    err_msg "Missing package $pkg in ${LICHEN_PKG_DIR}."
 	    return 1
 	fi
+	echo "Extracting package $pkg_archive..."
 	tar --zstd -xf "$pkg_archive" -C "$ROOTFS"
     done
 
