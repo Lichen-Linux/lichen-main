@@ -1,12 +1,12 @@
 PKG_NAME="shadow"
 PKG_PRETTY="Shadow"
 PKG_DESC="Password and account management tools (passwd, useradd, su, etc)."
-PKG_URL="https://github.com/shadow-maint/shadow.git"
+PKG_URL="https://github.com/shadow-maint/shadow/releases/download/${LATEST_TAG}/shadow-${LATEST_TAG}.tar.xz"
 PKG_LICENSE="bsd-3-clause"
 PKG_MAINTAINER="so4neet"
 PKG_PROVIDES="passwd useradd usermod userdel groupadd chpasswd pwconv grpconv su newgrp"
 
-FLAG_GIT=1
+FLAG_PREPACKAGED=1
 
 MAKE_DEPENDS="glibc acl attr libxcrypt linux-pam"
 DEPENDS="glibc acl attr libxcrypt linux-pam"
@@ -20,6 +20,8 @@ build() {
 
     _build_flags=(
         --prefix="/usr"
+	--bindir="/usr/bin"
+	--sbindir="/usr/bin"
         --sysconfdir="/etc"
         --disable-static
         --disable-man
