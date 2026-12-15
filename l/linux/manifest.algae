@@ -22,7 +22,7 @@ build() {
     local KERNEL_REL
     KERNEL_REL="$(make kernelrelease)"
     make INSTALL_MOD_PATH="${PKG_DEST_DIR}" modules_install
-    cp arch/x86/boot/bzImage "${PKG_DEST_DIR}/boot/vmlinuz-$KERNEL_REL-lichen"
+    cp arch/x86/boot/bzImage "${PKG_DEST_DIR}/boot/vmlinuz-lichen"
     local mod_dir="$PKG_DEST_DIR/lib/modules"
     if [ -d "$mod_dir" ]; then
       find "$mod_dir" -maxdepth 2 \( -name "build" -o -name "source" \) -delete
