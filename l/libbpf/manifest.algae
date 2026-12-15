@@ -8,6 +8,6 @@ FLAG_PREPACKAGED=1
 
 build() {
     cd src
-    BUILD_STATIC_ONLY=0 make -j$PKG_THREADS prefix=/usr libdir=/lib
-    BUILD_STATIC_ONLY=0 make prefix=/usr libdir=/lib DESTDIR="$PKG_DEST_DIR" install
+    make -j$PKG_THREADS PREFIX=/usr LIBDIR=/lib
+    make PREFIX=/usr LIBDIR=/lib DESTDIR="$PKG_DEST_DIR" install
 }
