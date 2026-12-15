@@ -28,6 +28,7 @@ build() {
         --with-bcrypt
         --with-yescrypt
         --with-libpam
+	--without-audit
         --without-libbsd
         --without-selinux
         --with-group-name-max-length=32
