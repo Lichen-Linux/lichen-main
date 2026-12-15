@@ -14,6 +14,7 @@ build() {
 	--enable-obsolete-api=no
 	--disable-static
 	--disable-failure-tokens
+	--disable-werror
 )
 
     ./autogen.sh
