@@ -1,0 +1,86 @@
+PKG_NAME="lichen-img"
+PKG_PRETTY="Lichen Bootable Image"
+PKG_DESC="Bootable base image for Lichen"
+PKG_LICENSE="mit"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES=""
+
+FLAG_META=1
+
+MAKE_DEPENDS="linux systemd glibc bash coreutils util-linux shadow iproute2 dracut dosfstools diffutils dbus e2fsprogs expat acl attr findutils gawk gmp grep kmod linux-pam lz4 lichen-base ncurses"
+
+DEPENDS=""
+
+PKG_JOB_PRIORITY=4
+
+build() {
+    local WORK="$PWD/work"
+    local ROOTFS="$WORK/rootfs"
+    local REPART_D="$WORK/repart.d"
+
+    mkdir -p "$ROOTFS"/{boot/EFI/BOOT,boot/EFI/systemd,boot/loader/entries,etc,dev,proc,sys,run,tmp,var,root,membrane/profile/bin}
+    mkdir -p "$REPART_D"
+
+    for pkg in $MAKE_DEPENDS; do
+	local pkg_archive
+	pkg_archive=$(ls "${LICHEN_PKG_DIR}/${pkg}"-*.lpkg 2>/dev/null | head -n 1)
+	if [[ -z "$pkg_archive" ]]; then
+	    err_msg "Missing package $pkg in ${LICHEN_PKG_DIR}."
+	    return 1
+	fi
+	tar --zstd -xf "$pkg_archive" -C "$ROOTFS"
+    done
+
+    [[ ! -e "$ROOTFS/bin" ]] && ln -s usr/bin "$ROOTFS/bin"
+    [[ ! -e "$ROOTFS/sbin" ]] && ln -s usr/bin "$ROOTFS/sbin"
+    [[ ! -e "$ROOTFS/lib" ]] && ln -s usr/lib "$ROOTFS/lib"
+    [[ ! -e "$ROOTFS/lib64" ]] && ln -s usr/lib "$ROOTFS/lib64"
+
+    echo "lichen" > "$ROOTFS/etc/hostname"
+    : > "$ROOTFS/etc/machine-id"
+
+    cat > "$ROOTFS/etc/profile" <<'EOF'
+export PATH="/membrane/profile/bin:/usr/bin"
+EOF
+
+    local SYSDBOOT="$ROOTFS/usr/lib/systemd/boot/efi/systemd-bootx64.efi"
+    cp "$SYSDBOOT" "$ROOTFS/boot/EFI/BOOT/BOOTX64.EFI"
+    cp "$SYSDBOOT" "$ROOTFS/boot/EFI/systemd/systemd-bootx64.efi"
+
+    cat > "$ROOTFS/boot/loader/loader.conf" <<'EOF'
+default lichen.conf
+timeout 3
+console-mode auto
+editor yes
+EOF
+
+    cat > "$ROOTFS/boot/loader/entries/lichen.conf" <<'EOF'
+title    Lichen
+linux    /vmlinuz-lichen
+options  root=LABEL=LICHEN_ROOT rw console=ttyS0,115200 console=tty0
+EOF
+
+    cat > "$REPART_D/10-esp.conf" <<'EOF'
+[Partition]
+Type=esp
+Label=LICHEN_ESP
+Format=vfat
+SizeMinBytes=256M
+SizeMaxBytes=256M
+CopyFiles=/boot:/
+EOF
+    
+    cat > "$REPART_D/20-root.conf" <<'EOF'
+[Partition]
+Type=root
+Label=LICHEN_ROOT
+Format=ext4
+Minimize=guess
+SizeMinBytes=1G
+CopyFiles=/
+ExcludeFiles=/boot
+EOF
+
+    # Build image
+    systemd-repart --empty=create --size=auto --dry-run=no --definitions="$REPART_D" --root="$ROOTFS" --no-pager "$PKG_DEST_DIR/lichen.raw"
+}
