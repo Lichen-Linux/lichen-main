@@ -58,7 +58,7 @@ EOF
     cat > "$ROOTFS/boot/loader/entries/lichen.conf" <<'EOF'
 title    Lichen
 linux    /vmlinuz-lichen
-options  root=LABEL=LICHEN_ROOT rw console=ttyS0,115200 console=tty0
+options  root=PARTLABEL=LICHEN_ROOT rw console=ttyS0,115200 console=tty0
 EOF
 
     cat > "$REPART_D/10-esp.conf" <<'EOF'

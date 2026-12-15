@@ -25,5 +25,5 @@ build() {
     make -j$PKG_THREADS
 
     make install DESTDIR="$PKG_DEST_DIR"
-
+    ln -s bash "$PKG_DEST_DIR/usr/bin/sh"
 }

@@ -62,4 +62,5 @@ build() {
     meson setup --wipe build "${_meson_options[@]}" -Dc_thread_count=$PKG_THREADS
     meson compile -C build
     DESTDIR="$PKG_DEST_DIR" meson install -C build
+    ln -s ../lib/systemd/systemd "$PKG_DEST_DIR/usr/bin/init"
 }
