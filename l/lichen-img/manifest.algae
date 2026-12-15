@@ -7,7 +7,7 @@ PKG_PROVIDES=""
 
 FLAG_META=1
 
-MAKE_DEPENDS="linux systemd glibc bash coreutils util-linux shadow iproute2 dracut dosfstools diffutils dbus e2fsprogs expat acl attr findutils gawk gmp grep kmod linux-pam lz4 lichen-base ncurses libcap libelf libbpf libgcrypt pcre2 libidn2 zstd zlib libxcrypt readline libgpg-error xz"
+MAKE_DEPENDS="linux systemd glibc bash coreutils util-linux shadow iproute2 dracut dosfstools diffutils dbus e2fsprogs expat acl attr findutils gawk gmp grep kmod linux-pam lz4 lichen-base ncurses libcap libelf libbpf libgcrypt pcre2 libidn2 zstd zlib libxcrypt readline libgpg-error xz libseccomp gmp"
 
 DEPENDS=""
 
@@ -23,6 +23,13 @@ build() {
     mkdir -p "$ROOTFS"/{boot/EFI/BOOT,boot/EFI/systemd,boot/loader/entries,etc,dev,proc,sys,run,tmp,var,root,membrane/profile/bin}
     mkdir -p "$REPART_D"
 
+    ln -s usr/bin "$ROOTFS/bin"
+    ln -s usr/bin "$ROOTFS/sbin"
+    ln -s bin "$ROOTFS/usr/sbin"
+    ln -s usr/lib "$ROOTFS/lib"
+    ln -s usr/lib "$ROOTFS/lib64"
+    ln -s lib "$ROOTFS/usr/lib64"
+
     for pkg in $MAKE_DEPENDS; do
 	local pkg_archive
 	pkg_archive=$(find "${LICHEN_PKG_DIR}" -maxdepth 1 -type f -regextype posix-extended -regex ".*/${pkg}-((${pkg}-)?v?[0-9].*)\.lpkg" | sort -V | tail -n 1)
@@ -31,14 +38,9 @@ build() {
 	    return 1
 	fi
 	echo "Extracting package $pkg_archive..."
-	tar --zstd -xf "$pkg_archive" -C "$ROOTFS"
+	tar --zstd --keep-directory-symlink -xf "$pkg_archive" -C "$ROOTFS"
     done
-
-    [[ ! -e "$ROOTFS/bin" ]] && ln -s usr/bin "$ROOTFS/bin"
-    [[ ! -e "$ROOTFS/sbin" ]] && ln -s usr/bin "$ROOTFS/sbin"
-    [[ ! -e "$ROOTFS/lib" ]] && ln -s usr/lib "$ROOTFS/lib"
-    [[ ! -e "$ROOTFS/lib64" ]] && ln -s usr/lib "$ROOTFS/lib64"
-
+    
     echo "lichen" > "$ROOTFS/etc/hostname"
     : > "$ROOTFS/etc/machine-id"
 
