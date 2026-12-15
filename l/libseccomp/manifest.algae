@@ -1,0 +1,25 @@
+PKG_NAME="libseccomp"
+PKG_PRETTY="libseccomp"
+PKG_DESC="Enhanced seccomp library"
+PKG_URL="https://github.com/seccomp/libseccomp/releases/download/${LATEST_TAG}/libseccomp-${LATEST_TAG#v}.tar.gz"
+PKG_LICENSE="lgpl-2.1"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="scmp_sys_resolver"
+
+FLAG_PREPACKAGED=1
+
+MAKE_DEPENDS="glibc"
+DEPENDS="glibc"
+
+PKG_JOB_PRIORITY=4
+
+build() {
+    _build_flags=(
+        --prefix="/usr"
+        --libdir="/usr/lib"
+        --disable-static
+    )
+    ./configure "${_build_flags[@]}"
+    make -j"$PKG_THREADS"
+    make install DESTDIR="$PKG_DEST_DIR"
+}
