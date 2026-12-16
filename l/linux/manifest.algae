@@ -1,30 +1,24 @@
 PKG_NAME="linux"
 PKG_PRETTY="Linux"
 PKG_DESC="Linux Kernel"
-KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP 'v[0-9].x' | sort -V | tail -n 1)
+KERNEL_SUBSTRING="v${LATEST_TAG%%.*}.x"
 PKG_URL="https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/linux-${LATEST_TAG}.tar.xz"
 
 PKG_JOB_PRIORITY=$LICHEN_MAX_JOBS
 
-MAKE_DEPENDS="linux-headers"
+MAKE_DEPENDS="glibc"
 
 FLAG_PREPACKAGED=1
 
 build() {
-    make mrproper
-    make x86_64_defconfig
-
-    make -j$(nproc) ARCH=x86_64 bzImage modules
-
-    mkdir -p "${PKG_DEST_DIR}/boot"
-    mkdir -p "${PKG_DEST_DIR}/lib/modules"
-
-    local KERNEL_REL
-    KERNEL_REL="$(make kernelrelease)"
-    make INSTALL_MOD_PATH="${PKG_DEST_DIR}" modules_install
-    cp arch/x86/boot/bzImage "${PKG_DEST_DIR}/boot/vmlinuz-lichen"
-    local mod_dir="$PKG_DEST_DIR/lib/modules"
-    if [ -d "$mod_dir" ]; then
-      find "$mod_dir" -maxdepth 2 \( -name "build" -o -name "source" \) -delete
-    fi
+    export KBUILD_BUILD_HOST="lichen"
+    export KBUILD_BUILD_USER="Lichen"
+    echo "Copying config..."
+    cp "${LICHEN_REPO}/l/linux/x86_64-lichen.config" ".config"
+    make olddefconfig
+    make all -j$PKG_THREADS
+    make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
+    install -Dm644 "$(make -s image_name)" "$PKG_DEST_DIR/usr/lib/modules/${LATEST_TAG}/vmlinuz"
+    ZSTD_CLEVEL=19 make -j$PKG_THREADS INSTALL_MOD_PATH="$PKG_DEST_DIR/usr" INSTALL_MOD_STRIP=1 modules_install
+    rm -f "$PKG_DEST_DIR/usr/lib/modules/build" "$PKG_DEST_DIR/usr/lib/modules/source"
 }
