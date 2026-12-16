@@ -20,54 +20,95 @@ build() {
     echo "Copying config..."
     cp "${PKG_DIR_NAME}/x86_64-lichen.config" ".config"
     make olddefconfig
-    make -j$PKG_THREADS all
-    make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
 
-    echo "Installing vmlinuz and modules..."
-    install -Dm644 "$(make -s image_name)" "$PKG_DEST_DIR/usr/lib/modules/${LATEST_TAG}/vmlinuz"
+    local kver
+    kver="$(make -s kernelrelease)"
+    echo "$kver" > version
+    echo "Building Linux ${kver}..."
+    
+    make -j$PKG_THREADS all
+
+    local has_btf=0
+    if [[ "$(scripts/config -s CONFIG_DEBUG_INFO_BTF)" == "y" ]]; then
+	has_btf=1
+	make -j$PKG_THREADS -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
+    fi
+
+    local modules_dir="$PKG_DEST_DIR/usr/lib/modules/${kver}"
+    local build_dir="${modules_dir}/build"
+
+    echo "Installing modules and vmlinuz..."
+    install -Dm644 "$(make -s image_name)" "${modules_dir}/vmlinuz"
+
     ZSTD_CLEVEL=19 make -j$PKG_THREADS INSTALL_MOD_PATH="$PKG_DEST_DIR/usr" INSTALL_MOD_STRIP=1 modules_install
-    rm -f "$PKG_DEST_DIR/usr/lib/modules/build" "$PKG_DEST_DIR/usr/lib/modules/source"
+
+    # Symlinks get replaced by building headers
+    rm -f "${modules_dir}/build" "${modules_dir}/source"
 
     echo "Installing headers..."
-    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build" -m644 .config Makefile Module.symvers System.map version vmlinux tools/bpf/bpftool/vmlinux.h
+    install -Dt "$build_dir" -m644 .config Makefile Module.symvers System.map version vmlinux
+    (( has_btf )) && install -Dt "$build_dir" -m644 tools/bpf/bpftool/vmlinux.h
 
-    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/kernel" -m644 kernel/Makefile
-    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/arch/x86" -m644 "arch/x86/Makefile"
-    cp -t "$PKG_DEST_DIR/usr/lib/modules/build" -a scripts
-    ln -srt "$PKG_DEST_DIR/usr/lib/modules/build" "$PKG_DEST_DIR/usr/lib/modules/build/scripts/gdb.vmlinux-gdb.py"
-    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/tools/objtool" tools/objtool/objtool
-    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/tools/bpf/resolve_btfids" tools/bpf/resolve_btfids
-    cp -t "$PKG_DEST_DIR/usr/lib/modules/build" -a include
-    cp -t "$PKG_DEST_DIR/usr/lib/modules/build/arch/x86/kernel" -m644 "arch/x86/kernel/asm-offsets.s"
+    install -Dt "$build_dir/kernel" -m644 kernel/Makefile
+    install -Dt "$build_dir/arch/x86" -m644 arch/x86/Makefile
+    cp -t "$build_dir" -a scripts
+    ln -srt "$build_dir" "$build_dir/scripts/gdb/vmlinux-gdb.py"
 
+    if [[ "$(scripts/config -s CONFIG_HAVE_STACK_VALIDATION)" == "y" ]]; then
+	install -Dt "$build_dir/tools/objtool" tools/objtool/objtool
+    fi
+
+    if [[ "$(scripts/config -s CONFIG_DEBUG_INFO_BTF_MODULES)" == "y" ]]; then
+	install -Dt "$build_dir/tools/bpf/resolve_btfids" tools/bpf/resolve_btfids/resolve_btfids
+    fi
+
+    cp -t "$build_dir" -a include
+    cp -t "$build_dir/arch/x86" -a arch/x86/include
+    install -Dt "$build_dir/arch/x86/kernel" -m644 arch/x86/kernel/asm-offsets.s
+
+    # oot
     local hdr_dir
     for hdr_dir in drivers/md net/mac80211 drivers/media/usb/dvb-usb drivers/media/dvb-frontends drivers/media/tuners drivers/iio/common/hid-sensors; do
-		   shopt -s nullglob
-		   local hdrs=("${hdr_dir}"/*.h)
-		   (( ${#hdrs[@]} )) && install -Dt "${$PKG_DEST_DIR}/usr/lib/modules/build/${hdr_dir}" -m644 "${hdrs[@]}"
-		   shopt -u nullglob
+	shopt -s nullglob
+	local hdrs=("${hdr_dir}"/*.h)
+	(( ${#hdrs[@]} )) && install -Dt "${build_dir}/${hdr_dir}" -m644 "${hdrs[@]}"
+	shopt -u nullglob
     done
-    [[ -f drivers/media/i2c/msp3400-driver.h ]] && install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/drivers/media/i2c" -m644 drivers/media/i2c/msp3400-driver.h
+    [[ -f drivers/media/i2c/msp3400-driver.h ]] && install -Dt "$build_dir/drivers/media/i2c" -m644 {} drivers/media/i2c/msp3400-driver.h
 
-    echo "Installing Kconfig files..."
-    find . name 'Kconfig*' -exec install -Dm644 {} "$PKG_DEST_DIR/usr/lib/modules/build/{}" \;
-    echo "Installing Rust modules..."
-    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/rust" -m644 rust/*.rmeta
-    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/rust" rust/*.so
+    echo "Installing kconfig..."
+    find . -name 'Kconfig*' -exec install -Dm644 {} "${build_dir}/{}" \;
 
+    if [[ "$(scripts/config -s CONFIG_RUST)" == "y" ]]; then
+	echo "Installing Rust module artifacts..."
+	install -Dt "$build_dir/rust" -m644 rust/*.rmeta
+	install -Dt "$build_dir/rust" rust/*.so
+    fi
+
+    echo "Installing vdso..."
     make INSTALL_MOD_PATH="$PKG_DEST_DIR/usr" vdso_install link=
 
     echo "Stripping..."
     local arch_dir
-    for arch_dir in "$PKG_DEST_DIR/usr/lib/modules/build"/arch/*/; do
+    for arch_dir in "$build_dir"/arch/*/; do
 	[[ "$arch_dir" == */x86/ ]] && continue
 	rm -rf "$arch_dir"
     done
-    rm -rf "$PKG_DEST_DIR/usr/lib/modules/build/Documentation"
-    find -L "$PKG_DEST_DIR/usr/lib/modules/build" -type l -delete
-    find "$PKG_DEST_DIR/usr/lib/modules/build" -type f -name '*.o' -delete
+    rm -rf "$build_dir/Documentation"
+    find -L "$build_dir" -type l -delete
+    find "$build_dir" -type f -name '*.o' -delete
 
-    strip --strip-debug "$PKG_DEST_DIR/vmlinux"
+    local f
+    while IFS= read -rd '' f; do
+	case "$(file -Sib "$f")" in
+	    application/x-sharedlib\;*)        strip --strip-unneeded "$f" ;;
+	    application/x-archive\;*)          strip --strip-debug "$f"    ;;
+	    application/x-executable\;*)       strip --strip-all "$f"      ;;
+	    application/x-pie-executable\;*)   strip --strip-unneeded "$f" ;;
+	esac
+    done < <(find "$build_dir" -type f -perm -u+x ! -name vmlinux -print0)
+
+    strip --strip-debug "$build_dir/vmlinux"
     mkdir -p "$PKG_DEST_DIR/usr/src"
-    ln -sr "$PKG_DEST_DIR/usr/lib/modules/build" "$PKG_DEST_DIR/usr/src/${PKG_NAME}"
+    ln -st "$build_dir" "$PKG_DEST_DIR/usr/src/${PKG_NAME}"
 }
