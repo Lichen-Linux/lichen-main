@@ -18,7 +18,7 @@ build() {
     fi
     
     echo "Copying config..."
-    cp "${PKG_DIR_NAME}/x86_64-lichen.config" ".config"
+    cp "${PKG_SRC_LOC}/x86_64-lichen.config" ".config"
     make olddefconfig
 
     local kver
