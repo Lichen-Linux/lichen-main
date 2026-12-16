@@ -18,7 +18,7 @@ build() {
     fi
     
     echo "Copying config..."
-    cp "${LICHEN_REPO}/l/linux/x86_64-lichen.config" ".config"
+    cp "${PKG_DIR_NAME}/x86_64-lichen.config" ".config"
     make olddefconfig
     make -j$PKG_THREADS all
     make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
