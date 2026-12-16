@@ -13,12 +13,61 @@ FLAG_PREPACKAGED=1
 build() {
     export KBUILD_BUILD_HOST="lichen"
     export KBUILD_BUILD_USER="Lichen"
+    if [[ -n "${SOURCE_DATE_EPOCH:-}" ]]; then
+	export KBUILD_BUILD_TIMESTAMP="$(date -Rud "@$SOURCE_DATE_EPOCH")"
+    fi
+    
     echo "Copying config..."
     cp "${LICHEN_REPO}/l/linux/x86_64-lichen.config" ".config"
     make olddefconfig
-    make all -j$PKG_THREADS
+    make -j$PKG_THREADS all
     make -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
+
+    echo "Installing vmlinuz and modules..."
     install -Dm644 "$(make -s image_name)" "$PKG_DEST_DIR/usr/lib/modules/${LATEST_TAG}/vmlinuz"
     ZSTD_CLEVEL=19 make -j$PKG_THREADS INSTALL_MOD_PATH="$PKG_DEST_DIR/usr" INSTALL_MOD_STRIP=1 modules_install
     rm -f "$PKG_DEST_DIR/usr/lib/modules/build" "$PKG_DEST_DIR/usr/lib/modules/source"
+
+    echo "Installing headers..."
+    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build" -m644 .config Makefile Module.symvers System.map version vmlinux tools/bpf/bpftool/vmlinux.h
+
+    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/kernel" -m644 kernel/Makefile
+    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/arch/x86" -m644 "arch/x86/Makefile"
+    cp -t "$PKG_DEST_DIR/usr/lib/modules/build" -a scripts
+    ln -srt "$PKG_DEST_DIR/usr/lib/modules/build" "$PKG_DEST_DIR/usr/lib/modules/build/scripts/gdb.vmlinux-gdb.py"
+    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/tools/objtool" tools/objtool/objtool
+    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/tools/bpf/resolve_btfids" tools/bpf/resolve_btfids
+    cp -t "$PKG_DEST_DIR/usr/lib/modules/build" -a include
+    cp -t "$PKG_DEST_DIR/usr/lib/modules/build/arch/x86/kernel" -m644 "arch/x86/kernel/asm-offsets.s"
+
+    local hdr_dir
+    for hdr_dir in drivers/md net/mac80211 drivers/media/usb/dvb-usb drivers/media/dvb-frontends drivers/media/tuners drivers/iio/common/hid-sensors; do
+		   shopt -s nullglob
+		   local hdrs=("${hdr_dir}"/*.h)
+		   (( ${#hdrs[@]} )) && install -Dt "${$PKG_DEST_DIR}/usr/lib/modules/build/${hdr_dir}" -m644 "${hdrs[@]}"
+		   shopt -u nullglob
+    done
+    [[ -f drivers/media/i2c/msp3400-driver.h ]] && install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/drivers/media/i2c" -m644 drivers/media/i2c/msp3400-driver.h
+
+    echo "Installing Kconfig files..."
+    find . name 'Kconfig*' -exec install -Dm644 {} "$PKG_DEST_DIR/usr/lib/modules/build/{}" \;
+    echo "Installing Rust modules..."
+    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/rust" -m644 rust/*.rmeta
+    install -Dt "$PKG_DEST_DIR/usr/lib/modules/build/rust" rust/*.so
+
+    make INSTALL_MOD_PATH="$PKG_DEST_DIR/usr" vdso_install link=
+
+    echo "Stripping..."
+    local arch_dir
+    for arch_dir in "$PKG_DEST_DIR/usr/lib/modules/build"/arch/*/; do
+	[[ "$arch_dir" == */x86/ ]] && continue
+	rm -rf "$arch_dir"
+    done
+    rm -rf "$PKG_DEST_DIR/usr/lib/modules/build/Documentation"
+    find -L "$PKG_DEST_DIR/usr/lib/modules/build" -type l -delete
+    find "$PKG_DEST_DIR/usr/lib/modules/build" -type f -name '*.o' -delete
+
+    strip --strip-debug "$PKG_DEST_DIR/vmlinux"
+    mkdir -p "$PKG_DEST_DIR/usr/src"
+    ln -sr "$PKG_DEST_DIR/usr/lib/modules/build" "$PKG_DEST_DIR/usr/src/${PKG_NAME}"
 }
