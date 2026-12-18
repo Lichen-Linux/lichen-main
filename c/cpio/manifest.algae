@@ -32,7 +32,7 @@ build() {
 	--enable-mt
         --with-rmt=/usr/libexec/rmt
     )
-    ./configure "${_build_flags[@]}"
+    CFLAGS="-std=gnu17" ./configure "${_build_flags[@]}"
 
     make -j$PKG_THREADS
     make install DESTDIR="$PKG_DEST_DIR"
