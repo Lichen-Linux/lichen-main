@@ -74,7 +74,7 @@ build() {
 	(( ${#hdrs[@]} )) && install -Dt "${build_dir}/${hdr_dir}" -m644 "${hdrs[@]}"
 	shopt -u nullglob
     done
-    [[ -f drivers/media/i2c/msp3400-driver.h ]] && install -Dt "$build_dir/drivers/media/i2c" -m644 {} drivers/media/i2c/msp3400-driver.h
+    [[ -f drivers/media/i2c/msp3400-driver.h ]] && install -Dt "$build_dir/drivers/media/i2c" -m644 drivers/media/i2c/msp3400-driver.h
 
     echo "Installing kconfig..."
     find . -name 'Kconfig*' -exec install -Dm644 {} "${build_dir}/{}" \;
@@ -110,5 +110,5 @@ build() {
 
     strip --strip-debug "$build_dir/vmlinux"
     mkdir -p "$PKG_DEST_DIR/usr/src"
-    ln -st "$build_dir" "$PKG_DEST_DIR/usr/src/${PKG_NAME}"
+    ln -sr "$build_dir" "$PKG_DEST_DIR/usr/src/${PKG_NAME}"
 }
