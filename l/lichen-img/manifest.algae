@@ -98,4 +98,6 @@ EOF
     # Build image
     rm -rf "$PKG_DEST_DIR/lichen.raw"
     unshare -r systemd-repart --empty=create --size=auto --dry-run=no --definitions="$REPART_D" --root="$ROOTFS" --no-pager "$PKG_DEST_DIR/lichen.raw"
+    echo "$PKG_DEST_DIR"
+    mv "$PKG_DEST_DIR/lichen.raw" "$LICHEN_PKG_DIR/$PKG_FULLNAME.raw"
 }
