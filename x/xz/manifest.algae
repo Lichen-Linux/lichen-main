@@ -9,13 +9,8 @@ FLAG_GIT=1
 
 build() {
     git checkout $LATEST_TAG
-    _build_options=(
-	--disable-doc
-	--no-po4a
-    )
-
-    ./autogen.sh
-    ./configure "${_build_options[@]}"
+    autoreconf -fi
+    ./configure
     make -j$PKG_THREADS
     make install DESTDIR="$PKG_DEST_DIR"
 }
