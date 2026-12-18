@@ -14,15 +14,7 @@ DEPENDS="glibc readline"
 PKG_JOB_PRIORITY=2
 
 build() {
-    # Don't install the extras directory
-    sed -i 's/extras//' Makefile.in
-
-    touch aclocal.m4
-    sleep 1
-    touch configure config.h.in
-    find . -name Makefile.in -exec touch {} +
-    [ -f stamp-h.in ] && touch stamp-h.in
-
+    
     _build_flags=(
         --prefix="/usr"
         --sysconfdir="/etc"
@@ -30,6 +22,7 @@ build() {
         --disable-nls
         --without-mpfr
     )
+    ./bootstrap.sh
     ./configure "${_build_flags[@]}"
 
     make -j$PKG_THREADS
