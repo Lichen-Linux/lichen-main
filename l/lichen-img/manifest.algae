@@ -40,7 +40,10 @@ build() {
 	echo "Extracting package $pkg_archive..."
 	tar --zstd --keep-directory-symlink -xf "$pkg_archive" -C "$ROOTFS"
     done
-    
+
+    # Enable systemd preset
+    systemctl --root="$ROOTFS" preset-all
+
     echo "lichen" > "$ROOTFS/etc/hostname"
     : > "$ROOTFS/etc/machine-id"
 
