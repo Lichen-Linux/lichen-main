@@ -1,7 +1,7 @@
 PKG_NAME="dbus"
 PKG_PRETTY="D-Bus"
 PKG_DESC="Message bus system"
-PKG_URL="https://www.gitlab.freedesktop.org/dbus/dbus.git"
+PKG_URL="https://gitlab.freedesktop.org/dbus/dbus.git"
 PKG_LICENSE="gpl-v2+"
 PKG_MAINTAINER="so4neet"
 PKG_PROVIDES="libdbus-1.so dbus-daemon dbus-send dbus-uuidgen"
