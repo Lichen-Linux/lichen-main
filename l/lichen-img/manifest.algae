@@ -20,7 +20,7 @@ build() {
 
     rm -rf "$ROOTFS" "$REPART_D" "$WORK"
 
-    mkdir -p "$ROOTFS"/{boot/EFI/BOOT,boot/EFI/systemd,boot/loader/entries,etc,dev,proc,sys,run,tmp,var,root,membrane/profile/bin}
+    mkdir -p "$ROOTFS"/{boot/EFI/BOOT,boot/EFI/systemd,boot/loader/entries,etc,dev,proc,sys,run,tmp,var,root,membrane/profile/bin,usr/sbin}
     mkdir -p "$REPART_D"
 
     ln -s usr/bin "$ROOTFS/bin"
