@@ -1,1 +1,1 @@
-LATEST_TAG=$(git ls-remote --tags --refs https://github.com/libexpat/libexpat | grep -oP 'refs/tags/R_\K[0-9]+_[0-9]+_[0-9]+$' | tr '_' '.' | sort -V | tail -n 1)
+LATEST_TAG=$(git ls-remote --tags --refs https://github.com/libexpat/libexpat | awk -F/ '{print $NF}' | grep -E -v '(start|sourceforge|alpha|beta|V|jclark)' | sort -V | tail -n 1)
