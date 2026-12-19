@@ -1,30 +1,114 @@
 PKG_NAME="linux"
 PKG_PRETTY="Linux"
 PKG_DESC="Linux Kernel"
-KERNEL_SUBSTRING=$(curl -s "https://cdn.kernel.org/pub/linux/kernel/" | grep -oP 'v[0-9].x' | sort -V | tail -n 1)
+KERNEL_SUBSTRING="v${LATEST_TAG%%.*}.x"
 PKG_URL="https://cdn.kernel.org/pub/linux/kernel/${KERNEL_SUBSTRING}/linux-${LATEST_TAG}.tar.xz"
 
 PKG_JOB_PRIORITY=$LICHEN_MAX_JOBS
 
-MAKE_DEPENDS="linux-headers"
+MAKE_DEPENDS="glibc"
 
 FLAG_PREPACKAGED=1
 
 build() {
-    make mrproper
-    make x86_64_defconfig
-
-    make -j$(nproc) ARCH=x86_64 bzImage modules
-
-    mkdir -p "${PKG_DEST_DIR}/boot"
-    mkdir -p "${PKG_DEST_DIR}/lib/modules"
-
-    local KERNEL_REL
-    KERNEL_REL="$(make kernelrelease)"
-    make INSTALL_MOD_PATH="${PKG_DEST_DIR}" modules_install
-    cp arch/x86/boot/bzImage "${PKG_DEST_DIR}/boot/vmlinuz-lichen"
-    local mod_dir="$PKG_DEST_DIR/lib/modules"
-    if [ -d "$mod_dir" ]; then
-      find "$mod_dir" -maxdepth 2 \( -name "build" -o -name "source" \) -delete
+    export KBUILD_BUILD_HOST="lichen"
+    export KBUILD_BUILD_USER="Lichen"
+    if [[ -n "${SOURCE_DATE_EPOCH:-}" ]]; then
+	export KBUILD_BUILD_TIMESTAMP="$(date -Rud "@$SOURCE_DATE_EPOCH")"
     fi
+    
+    echo "Copying config..."
+    cp "${PKG_SRC_LOC}/x86_64-lichen.config" ".config"
+    make olddefconfig
+
+    local kver
+    kver="$(make -s kernelrelease)"
+    echo "$kver" > version
+    echo "Building Linux ${kver}..."
+    
+    make -j$PKG_THREADS all
+
+    local has_btf=0
+    if [[ "$(scripts/config -s CONFIG_DEBUG_INFO_BTF)" == "y" ]]; then
+	has_btf=1
+	make -j$PKG_THREADS -C tools/bpf/bpftool vmlinux.h feature-clang-bpf-co-re=1
+    fi
+
+    local modules_dir="$PKG_DEST_DIR/usr/lib/modules/${kver}"
+    local build_dir="${modules_dir}/build"
+
+    echo "Installing modules and vmlinuz..."
+    install -Dm644 "$(make -s image_name)" "${modules_dir}/vmlinuz"
+
+    ZSTD_CLEVEL=19 make -j$PKG_THREADS INSTALL_MOD_PATH="$PKG_DEST_DIR/usr" INSTALL_MOD_STRIP=1 modules_install
+
+    # Symlinks get replaced by building headers
+    rm -f "${modules_dir}/build" "${modules_dir}/source"
+
+    echo "Installing headers..."
+    install -Dt "$build_dir" -m644 .config Makefile Module.symvers System.map version vmlinux
+    (( has_btf )) && install -Dt "$build_dir" -m644 tools/bpf/bpftool/vmlinux.h
+
+    install -Dt "$build_dir/kernel" -m644 kernel/Makefile
+    install -Dt "$build_dir/arch/x86" -m644 arch/x86/Makefile
+    cp -t "$build_dir" -a scripts
+    ln -srt "$build_dir" "$build_dir/scripts/gdb/vmlinux-gdb.py"
+
+    if [[ "$(scripts/config -s CONFIG_HAVE_STACK_VALIDATION)" == "y" ]]; then
+	install -Dt "$build_dir/tools/objtool" tools/objtool/objtool
+    fi
+
+    if [[ "$(scripts/config -s CONFIG_DEBUG_INFO_BTF_MODULES)" == "y" ]]; then
+	install -Dt "$build_dir/tools/bpf/resolve_btfids" tools/bpf/resolve_btfids/resolve_btfids
+    fi
+
+    cp -t "$build_dir" -a include
+    cp -t "$build_dir/arch/x86" -a arch/x86/include
+    install -Dt "$build_dir/arch/x86/kernel" -m644 arch/x86/kernel/asm-offsets.s
+
+    # oot
+    local hdr_dir
+    for hdr_dir in drivers/md net/mac80211 drivers/media/usb/dvb-usb drivers/media/dvb-frontends drivers/media/tuners drivers/iio/common/hid-sensors; do
+	shopt -s nullglob
+	local hdrs=("${hdr_dir}"/*.h)
+	(( ${#hdrs[@]} )) && install -Dt "${build_dir}/${hdr_dir}" -m644 "${hdrs[@]}"
+	shopt -u nullglob
+    done
+    [[ -f drivers/media/i2c/msp3400-driver.h ]] && install -Dt "$build_dir/drivers/media/i2c" -m644 drivers/media/i2c/msp3400-driver.h
+
+    echo "Installing kconfig..."
+    find . -name 'Kconfig*' -exec install -Dm644 {} "${build_dir}/{}" \;
+
+    if [[ "$(scripts/config -s CONFIG_RUST)" == "y" ]]; then
+	echo "Installing Rust module artifacts..."
+	install -Dt "$build_dir/rust" -m644 rust/*.rmeta
+	install -Dt "$build_dir/rust" rust/*.so
+    fi
+
+    echo "Installing vdso..."
+    make INSTALL_MOD_PATH="$PKG_DEST_DIR/usr" vdso_install link=
+
+    echo "Stripping..."
+    local arch_dir
+    for arch_dir in "$build_dir"/arch/*/; do
+	[[ "$arch_dir" == */x86/ ]] && continue
+	rm -rf "$arch_dir"
+    done
+    rm -rf "$build_dir/Documentation"
+    find -L "$build_dir" -type l -delete
+    find "$build_dir" -type f -name '*.o' -delete
+
+    local f
+    while IFS= read -rd '' f; do
+	case "$(file -Sib "$f")" in
+	    application/x-sharedlib\;*)        strip --strip-unneeded "$f" ;;
+	    application/x-archive\;*)          strip --strip-debug "$f"    ;;
+	    application/x-executable\;*)       strip --strip-all "$f"      ;;
+	    application/x-pie-executable\;*)   strip --strip-unneeded "$f" ;;
+	esac
+    done < <(find "$build_dir" -type f -perm -u+x ! -name vmlinux -print0)
+
+    strip --strip-debug "$build_dir/vmlinux"
+    mkdir -p "$PKG_DEST_DIR/usr/src"
+    ln -sr "$build_dir" "$PKG_DEST_DIR/usr/src/${PKG_NAME}"
 }

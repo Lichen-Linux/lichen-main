@@ -20,7 +20,7 @@ build() {
 
     rm -rf "$ROOTFS" "$REPART_D" "$WORK"
 
-    mkdir -p "$ROOTFS"/{boot/EFI/BOOT,boot/EFI/systemd,boot/loader/entries,etc,dev,proc,sys,run,tmp,var,root,membrane/profile/bin}
+    mkdir -p "$ROOTFS"/{boot/EFI/BOOT,boot/EFI/systemd,boot/loader/entries,etc,dev,proc,sys,run,tmp,var,root,membrane/profile/bin,usr/sbin}
     mkdir -p "$REPART_D"
 
     ln -s usr/bin "$ROOTFS/bin"
@@ -32,7 +32,7 @@ build() {
 
     for pkg in $MAKE_DEPENDS; do
 	local pkg_archive
-	pkg_archive=$(find "${LICHEN_PKG_DIR}" -maxdepth 1 -type f -regextype posix-extended -regex ".*/${pkg}-((${pkg}-)?v?[0-9].*)\.lpkg" | sort -V | tail -n 1)
+	pkg_archive=$(find "${LICHEN_PKG_DIR}" -maxdepth 1 -type f -name "${pkg}--*.lpkg" | sort -V | tail -n 1)
 	if [[ -z "$pkg_archive" ]]; then
 	    echo "Missing package $pkg in ${LICHEN_PKG_DIR}."
 	    return 1
@@ -40,7 +40,10 @@ build() {
 	echo "Extracting package $pkg_archive..."
 	tar --zstd --keep-directory-symlink -xf "$pkg_archive" -C "$ROOTFS"
     done
-    
+
+    # Enable systemd preset
+    systemctl --root="$ROOTFS" preset-all
+
     echo "lichen" > "$ROOTFS/etc/hostname"
     : > "$ROOTFS/etc/machine-id"
 
@@ -51,7 +54,8 @@ EOF
     local SYSDBOOT="$ROOTFS/usr/lib/systemd/boot/efi/systemd-bootx64.efi"
     cp "$SYSDBOOT" "$ROOTFS/boot/EFI/BOOT/BOOTX64.EFI"
     cp "$SYSDBOOT" "$ROOTFS/boot/EFI/systemd/systemd-bootx64.efi"
-    cp "$ROOTFS/usr/lib/modules/7.3.9/vmlinuz" "$ROOTFS/boot/vmlinuz-lichen" 
+
+    cp "$ROOTFS/usr/lib/modules/7.3.9/vmlinuz" "$ROOTFS/boot/vmlinuz-lichen"
 
     cat > "$ROOTFS/boot/loader/loader.conf" <<'EOF'
 default lichen.conf
@@ -99,4 +103,6 @@ EOF
     # Build image
     rm -rf "$PKG_DEST_DIR/lichen.raw"
     unshare -r systemd-repart --empty=create --size=auto --dry-run=no --definitions="$REPART_D" --root="$ROOTFS" --no-pager "$PKG_DEST_DIR/lichen.raw"
+    echo "$PKG_DEST_DIR"
+    mv "$PKG_DEST_DIR/lichen.raw" "$LICHEN_PKG_DIR/$PKG_FULLNAME.raw"
 }
