@@ -41,6 +41,10 @@ build() {
 	tar --zstd --keep-directory-symlink -xf "$pkg_archive" -C "$ROOTFS"
     done
 
+    # Create tmp so dracut doesn't fail
+    mkdir -p "$ROOTFS/tmp" "$ROOTFS/var/tmp"
+    chmod 1777 "$ROOTFS/tmp" "$ROOTFS/var/tmp"
+
     # Enable systemd preset
     systemctl --root="$ROOTFS" preset-all
 
@@ -67,9 +71,14 @@ EOF
     cp "$vmlinuz_path" "$ROOTFS/boot/vmlinuz-lichen" || return 1
 
     # Create an initramfs
-    unshare -r chroot "$ROOTFS" /usr/bin/depmod "$kver" || return 1
-    unshare -r chroot "$ROOTFS" /usr/bin/dracut --kver "$kver" --no-hostonly --no-hostonly-cmdline --zstd --force /boot/initramfs-lichen.img || return 1
-    
+    unshare -r -m bash -euc '
+        ROOTFS="$1"
+	KVER="$2"
+	mount --rbind /proc "$ROOTFS/proc"
+	mount --rbind /sys  "$ROOTFS/sys"
+	mount --rbind /dev  "$ROOTFS/dev"
+	env -i PATH="/usr/bin" chroot "$ROOTFS" /usr/bin/depmod "$KVER"
+	env -i PATH="/usr/bin" chroot "$ROOTFS" /usr/bin/dracut --kver "$KVER" --no-hostonly --no-hostonly-cmdline --zstd --force /boot/initramfs-lichen.img' _ "$ROOTFS" "$KVER" || return 1
     cat > "$ROOTFS/boot/loader/loader.conf" <<'EOF'
 default lichen.conf
 timeout 3
