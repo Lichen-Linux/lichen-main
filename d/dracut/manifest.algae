@@ -18,11 +18,11 @@ build() {
     ./configure \
         --prefix=/usr \
         --sysconfdir=/etc \
-        --libdir=/usr/lib
-	--sbindir=/usr/bin
-	--systemdsystemunitdir=/usr/lib/systemd/system
-	--bashcompletiondir=/usr/share/bash-completion/completions
-	--disable-documentation
+        --libdir=/usr/lib \
+	--sbindir=/usr/bin \
+	--systemdsystemunitdir=/usr/lib/systemd/system \
+	--bashcompletiondir=/usr/share/bash-completion/completions \
+	--disable-documentation 
 
     make -j$PKG_THREADS DRACUT_FULL_VERSION="${LATEST_TAG}"
     make DESTDIR="$PKG_DEST_DIR" install DRACUT_FULL_VERSION="${LATEST_TAG}"
