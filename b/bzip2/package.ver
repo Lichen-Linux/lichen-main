@@ -1,0 +1,1 @@
+LATEST_TAG=$(curl -fsSL https://sourceware.org/pub/bzip2/ | grep -oE 'bzip2-[0-9]+\.[0-9]+\.[0-9]+\.tar\.gz' | sed -E 's/^bzip2-//; s/\.tar\.gz$//' | sort -V | tail -n 1)

@@ -1,0 +1,45 @@
+PKG_NAME="bzip2"
+PKG_PRETTY="bzip2"
+PKG_DESC="High-quality block-sorting file compressor and library"
+PKG_URL="https://sourceware.org/pub/bzip2/bzip2-${LATEST_TAG}.tar.gz"
+PKG_LICENSE="bzip2-1.0.6"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="bzip2 bunzip2 bzcat bzip2recover bzdiff bzcmp bzgrep bzegrep bzfgrep bzmore bzless"
+
+FLAG_PREPACKAGED=1
+
+MAKE_DEPENDS="glibc"
+DEPENDS="glibc"
+
+PKG_JOB_PRIORITY=4
+
+build() {
+    make -f Makefile-libbz2_so -j$PKG_THREADS
+    make clean
+
+    make -j$PKG_THREADS
+    make PREFIX="$PKG_DEST_DIR/usr" install
+
+    install -Dm755 bzip2-shared "$PKG_DEST_DIR/usr/bin/bzip2"
+    ln -sf bzip2 "$PKG_DEST_DIR/usr/bin/bunzip2"
+    ln -sf bzip2 "$PKG_DEST_DIR/usr/bin/bzcat"
+
+    cp -a libbz2.so.* "$PKG_DEST_DIR/usr/lib/"
+    ln -sf libbz2.so.1.0 "$PKG_DEST_DIR/usr/lib/libbz2.so.1"
+    ln -sf libbz2.so.1.0 "$PKG_DEST_DIR/usr/lib/libbz2.so"
+    rm -f "$PKG_DEST_DIR/usr/lib/libbz2.a"
+
+    mkdir -p "$PKG_DEST_DIR/usr/lib/pkgconfig"
+    cat > "$PKG_DEST_DIR/usr/lib/pkgconfig/bzip2.pc" <<EOF
+prefix=/usr
+exec_prefix=\${prefix}
+libdir=\${exec_prefix}/lib
+includedir=\${prefix}/include
+
+Name: bzip2
+Description: Lossless, block-sorting data compression
+Version: ${LATEST_TAG}
+Libs: -L\${libdir} -lbz2
+Cflags: -I\${includedir}
+EOF
+}
