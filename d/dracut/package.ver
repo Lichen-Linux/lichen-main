@@ -1,1 +1,1 @@
-LATEST_TAG=$(curl -s https://api.github.com/repos/dracutdevs/dracut/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')
+LATEST_TAG=$(git ls-remote --tags --refs https://github.com/dracut-ng/dracut.git | awk -F/ '{print $NF}' | grep -E -v '(RHEL)' | sort -V | tail -n 1)
