@@ -56,8 +56,20 @@ EOF
     cp "$SYSDBOOT" "$ROOTFS/boot/EFI/systemd/systemd-bootx64.efi"
     cp "$ROOTFS/etc/skel/.bash_profile" "$ROOTFS/root/.bash_profile"
     cp "$ROOTFS/etc/skel/.bashrc" "$ROOTFS/root/.bashrc"
-    find "$ROOTFS/usr/lib/modules" -maxdepth 2 -name 'vmlinuz' -exec cp {} "$ROOTFS/boot/vmlinuz-lichen" \;
 
+    local vmlinuz_path kver
+    vmlinuz_path=$(find "$ROOTFS/usr/lib/modules" -maxdepth 2 -type f -name 'vmlinuz' | sort -V | tail -n 1)
+    if [[ -z "$vmlinuz_path" ]]; then
+	echo "Missing kernel!"
+	return 1
+    fi
+    kver=$(basename "$(dirname "$vmlinuz_path")")
+    cp "$vmlinuz_path" "$ROOTFS/boot/vmlinuz-lichen" || return 1
+
+    # Create an initramfs
+    unshare -r chroot "$ROOTFS" /usr/bin/depmod "$kver" || return 1
+    unshare -r chroot "$ROOTFS" /usr/bin/dracut --kver "$kver" --no-hostonly --no-hostonly-cmdline --zstd --force /boot/initramfs-lichen.img || return 1
+    
     cat > "$ROOTFS/boot/loader/loader.conf" <<'EOF'
 default lichen.conf
 timeout 3
@@ -68,7 +80,8 @@ EOF
     cat > "$ROOTFS/boot/loader/entries/lichen.conf" <<'EOF'
 title    Lichen
 linux    /vmlinuz-lichen
-options  root=PARTLABEL=LICHEN_ROOT rw console=ttyS0,115200 console=tty0
+initrd   /initramfs-lichen.img
+options  root=PARTLABEL=LICHEN_ROOT rw rootwait console=ttyS0,115200 console=tty0
 EOF
 
     mkdir -p "$ROOTFS/etc/pam.d"
