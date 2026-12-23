@@ -1,14 +1,14 @@
 PKG_NAME="dracut"
 PKG_PRETTY="Dracut"
 PKG_DESC="Modular initramfs generation tool"
-PKG_URL="https://github.com/dracutdevs/dracut/archive/refs/tags/${LATEST_TAG}.tar.gz"
+PKG_URL="https://github.com/dracut-ng/dracut/archive/refs/tags/${LATEST_TAG}.tar.gz"
 PKG_LICENSE="gpl-v2"
 PKG_MAINTAINER="so4neet"
 PKG_PROVIDES="dracut dracut-catimages lsinitrd"
 
 FLAG_PREPACKAGED=1
 
-MAKE_DEPENDS="glibc kmod util-linux linux asciidoc"
+MAKE_DEPENDS="glibc kmod"
 DEPENDS="bash coreutils kmod util-linux systemd cpio findutils grep sed gawk diffutils xz zstd e2fsprogs dosfstools"
 
 PKG_JOB_PRIORITY=4
@@ -19,9 +19,13 @@ build() {
         --prefix=/usr \
         --sysconfdir=/etc \
         --libdir=/usr/lib
+	--sbindir=/usr/bin
+	--systemdsystemunitdir=/usr/lib/systemd/system
+	--bashcompletiondir=/usr/share/bash-completion/completions
+	--disable-documentation
 
-    make -j$PKG_THREADS
-    make DESTDIR="$PKG_DEST_DIR" install
+    make -j$PKG_THREADS DRACUT_FULL_VERSION="${LATEST_TAG}"
+    make DESTDIR="$PKG_DEST_DIR" install DRACUT_FULL_VERSION="${LATEST_TAG}"
 
     # Ensure standard dracut directories exist in the package structure
     mkdir -p "$PKG_DEST_DIR/var/lib/dracut"
