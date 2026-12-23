@@ -1,0 +1,21 @@
+PKG_NAME="curl"
+PKG_PRETTY="cURL"
+PKG_DESC="Command-line tool for transferring data from or to a server using URLs"
+PKG_URL="https://github.com/curl/curl.git"
+PKG_LICENSE="curl"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="curl"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc"
+DEPENDS=""
+
+PKG_JOB_PRIORITY=4
+
+build() {
+    autoreconf -fi
+    ./configure --with-openssl --disable-dependency-tracking
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+}
