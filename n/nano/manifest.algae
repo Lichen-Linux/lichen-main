@@ -1,0 +1,26 @@
+PKG_NAME="nano"
+PKG_PRETTY="Nano"
+PKG_DESC="GNU Simple Text Editor"
+PKG_URL="https://github.com/GitMirroring/nano.git"
+PKG_LICENSE="gpl-v3"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="nano"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc ncurses"
+DEPENDS="ncurses"
+
+PKG_JOB_PRIORITY=4
+
+build() {
+    _build_flags=(
+        --prefix="/usr"
+        --sysconfdir="/etc"
+    )
+
+    ./autogen.sh
+    ./configure "${_build_flags[@]}"
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+}
