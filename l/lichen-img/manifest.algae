@@ -78,7 +78,7 @@ EOF
 	mount --rbind /sys  "$ROOTFS/sys"
 	mount --rbind /dev  "$ROOTFS/dev"
 	env -i PATH="/usr/bin" chroot "$ROOTFS" /usr/bin/depmod "$KVER"
-	env -i PATH="/usr/bin" chroot "$ROOTFS" /usr/bin/dracut --kver "$KVER" --no-hostonly --no-hostonly-cmdline --zstd --force /boot/initramfs-lichen.img' _ "$ROOTFS" "$kver" || return 1
+	env -i PATH="/usr/bin" chroot "$ROOTFS" /usr/bin/dracut --kver "$KVER" --no-hostonly --no-hostonly-cmdline --omit "crypt systemd-cryptsetup dm" --zstd --force /boot/initramfs-lichen.img' _ "$ROOTFS" "$kver" || return 1
     cat > "$ROOTFS/boot/loader/loader.conf" <<'EOF'
 default lichen.conf
 timeout 3
