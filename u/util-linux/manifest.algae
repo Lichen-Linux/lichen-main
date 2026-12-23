@@ -19,7 +19,6 @@ build() {
 	--disable-makeinstall-setuid
 	--disable-wall
 	--disable-su
-	--disable-sulogin
 	--disable-login
 	--disable-runuser
 	--disable-chfn-chsh
