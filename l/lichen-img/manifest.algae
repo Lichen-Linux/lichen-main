@@ -54,6 +54,8 @@ EOF
     local SYSDBOOT="$ROOTFS/usr/lib/systemd/boot/efi/systemd-bootx64.efi"
     cp "$SYSDBOOT" "$ROOTFS/boot/EFI/BOOT/BOOTX64.EFI"
     cp "$SYSDBOOT" "$ROOTFS/boot/EFI/systemd/systemd-bootx64.efi"
+    cp "$ROOTFS/etc/skel/.bash_profile" "$ROOTFS/root/.bash_profile"
+    cp "$ROOTFS/etc/skel/.bashrc" "$ROOTFS/root/.bashrc"
     find "$ROOTFS/usr/lib/modules" -maxdepth 2 -name 'vmlinuz' -exec cp {} "$ROOTFS/boot/vmlinuz-lichen" \;
 
     cat > "$ROOTFS/boot/loader/loader.conf" <<'EOF'
