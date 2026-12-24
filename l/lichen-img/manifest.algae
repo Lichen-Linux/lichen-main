@@ -58,6 +58,7 @@ EOF
     local SYSDBOOT="$ROOTFS/usr/lib/systemd/boot/efi/systemd-bootx64.efi"
     cp "$SYSDBOOT" "$ROOTFS/boot/EFI/BOOT/BOOTX64.EFI"
     cp "$SYSDBOOT" "$ROOTFS/boot/EFI/systemd/systemd-bootx64.efi"
+
     cp "$ROOTFS/etc/skel/.bash_profile" "$ROOTFS/root/.bash_profile"
     cp "$ROOTFS/etc/skel/.bashrc" "$ROOTFS/root/.bashrc"
 
@@ -122,6 +123,7 @@ ExcludeFiles=/boot
 EOF
 
     chmod 600 "$ROOTFS/etc/shadow"
+
     # Build image
     rm -rf "$PKG_DEST_DIR/lichen.raw"
     unshare -r systemd-repart --empty=create --size=auto --dry-run=no --definitions="$REPART_D" --root="$ROOTFS" --no-pager "$PKG_DEST_DIR/lichen.raw"
