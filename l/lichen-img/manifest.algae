@@ -7,7 +7,7 @@ PKG_PROVIDES=""
 
 FLAG_META=1
 
-MAKE_DEPENDS="acl attr bash coreutils cpio dbus diffutils dosfstools dracut e2fsprogs expat findutils gawk glibc gmp grep iproute2 kmod libbpf libcap libelf libgcrypt libgpg-error bzip2 libidn2 libseccomp libxcrypt lichen-base linux linux-pam lz4 ncurses openssl pcre2 readline sed shadow systemd util-linux xz zlib zstd"
+MAKE_DEPENDS="acl attr bash bzip2 coreutils curl cpio dbus diffutils dosfstools dracut e2fsprogs expat findutils gawk glibc gmp grep iproute2 kmod libbpf libcap libelf libgcrypt libgpg-error bzip2 libidn2 libseccomp libxcrypt lichen-base linux linux-pam lz4 nano ncurses openssl pcre2 readline sed shadow systemd util-linux xz zlib zstd"
 
 DEPENDS=""
 
