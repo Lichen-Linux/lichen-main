@@ -14,8 +14,14 @@ DEPENDS=""
 PKG_JOB_PRIORITY=4
 
 build() {
+
+    _build_flags=(
+        --prefix=/usr
+        --with-openssl
+        --disable-dependency-tracking
+    )
     autoreconf -fi
-    ./configure --with-openssl --disable-dependency-tracking
+    ./configure "${_build_flags[@]}"
     make -j$PKG_THREADS
     make install DESTDIR="$PKG_DEST_DIR"
 }
