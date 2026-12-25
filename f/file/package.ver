@@ -1,0 +1,1 @@
+LATEST_TAG=$(git ls-remote --tags --refs "https://github.com/file/file.git" | grep -E -v '(pre)' | awk -F/ '{print $NF}' | sort -V | tail -n 1)

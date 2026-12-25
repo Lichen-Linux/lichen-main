@@ -1,0 +1,31 @@
+PKG_NAME="file"
+PKG_PRETTY="File"
+PKG_DESC="File type identification utility"
+PKG_URL="https://astron.com/pub/file/file-${LATEST_TAG}.tar.gz"
+PKG_LICENSE="bsd-2-clause"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="file"
+
+FLAG_PREPACKAGED=1
+
+MAKE_DEPENDS="glibc bzip2 xz zstd"
+DEPENDS="bzip2 xz zstd"
+
+PKG_JOB_PRIORITY=4
+
+build() {
+    _build_flags=(
+        --prefix=/usr
+        --datadir=/usr/share/file
+        --enable-fsect-man5
+	--enable-bzlib
+	--enable-xzlib
+	--enable-zstdlib
+	--disable-lzlib
+	--disable-lrziplib
+    )
+
+    ./configure "${_build_flags[@]}"
+    make -j$PKG_THREADS
+    make install DESTDIR="$PKG_DEST_DIR"
+}
