@@ -1,0 +1,12 @@
+# Create the metadata
+
+_log_msg "Creating metadata"
+_log_msg ""
+
+local pkg_log_dir="${LICHEN_META_DIR}/${PKG_FULLNAME}.meta"
+
+echo "PKG_NAME=$PKG_NAME" >> $pkg_log_dir
+echo "PKG_PRETTY=$PKG_PRETTY" >> $pkg_log_dir
+echo "PKG_DESC=$PKG_DESC" >> $pkg_log_dir
+echo "PKG_VER=$LATEST_TAG" >> $pkg_log_dir
+echo "PKG_CHKSUM=$(sha512sum ${PKG_WORK_DIR}/${PKG_FULLNAME}.lpkg | head -c 128)" >> $pkg_log_dir
