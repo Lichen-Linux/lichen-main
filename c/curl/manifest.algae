@@ -19,6 +19,10 @@ build() {
         --prefix=/usr
         --with-openssl
         --disable-dependency-tracking
+	--without-brotli
+	--disable-ldap
+	--disable-ldaps
+	--without-libpsl
     )
     autoreconf -fi
     ./configure "${_build_flags[@]}"
