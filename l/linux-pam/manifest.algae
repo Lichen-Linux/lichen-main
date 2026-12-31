@@ -37,7 +37,7 @@ build() {
     DESTDIR="$PKG_DEST_DIR" ninja -C build install
 
     # unix_chkpwd must be setuid root so pam_unix can verify passwords as non-root
-    chmod 4755 "$PKG_DEST_DIR/usr/sbin/unix_chkpwd"
+    chmod 4755 "$PKG_DEST_DIR/usr/bin/unix_chkpwd"
 
     # Minimal PAM stack
     install -dm755 "$PKG_DEST_DIR/etc/pam.d"
