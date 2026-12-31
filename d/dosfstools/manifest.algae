@@ -17,7 +17,7 @@ build() {
     ./autogen.sh
     _build_flags=(
         --prefix="/usr"
-        --sbindir="/usr/sbin"
+        --sbindir="/usr/bin"
         --enable-compat-symlinks
         --without-udev
     )
