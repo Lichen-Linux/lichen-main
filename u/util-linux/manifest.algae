@@ -24,6 +24,8 @@ build() {
 	--disable-chfn-chsh
 	--disable-newgrp
 	--disable-nologin
+	--disable-debuginfod
+	--disable-libdebuginfod
     )
     ./autogen.sh
     ./configure "${_build_options[@]}"
