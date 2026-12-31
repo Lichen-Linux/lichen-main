@@ -17,7 +17,7 @@ build() {
     _build_flags=(
         --prefix="/usr"
         --sysconfdir="/etc"
-        --sbindir="sbin"
+        --sbindir="bbin"
         --buildtype="release"
         -Ddocs=disabled
         -Di18n=disabled
