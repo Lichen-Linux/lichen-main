@@ -8,7 +8,7 @@ FLAG_GIT=1
 
 build() {
     
-    ./Configure --prefix=/usr --libdir=/lib --openssldir=/etc/ssl shared zlib-dynamic
+    ./Configure --prefix=/usr --libdir=lib --openssldir=/etc/ssl shared zlib-dynamic
     make -j$PKG_THREADS
     make install_sw DESTDIR="$PKG_DEST_DIR"
 }
