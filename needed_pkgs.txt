@@ -1,0 +1,14 @@
+Missing Packages Currently:
+
+curl ( disable brotli, ldap, libpsl, libnghttp2 )
+linux-pam ( disable libtirpc )
+
+gcc 
+iptables
+json-c
+libarchive
+libcap-ng
+libmnl
+libunistring
+sqlite
+

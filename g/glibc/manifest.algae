@@ -29,6 +29,14 @@ build() {
     # Create build folder
     mkdir -p build
     cd build
+
+    cat > configparms <<'EOF'
+    slibdir=/usr/lib
+    rtlddir=/usr/lib
+    sbindir=/usr/bin
+    rootsbindir=/usr/bin
+    EOF
+
     ../configure "${_build_flags[@]}"
 
     # Build
