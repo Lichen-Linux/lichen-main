@@ -23,6 +23,7 @@ build() {
 	--disable-ldap
 	--disable-ldaps
 	--without-libpsl
+	--without-nghttp2
     )
     autoreconf -fi
     ./configure "${_build_flags[@]}"
