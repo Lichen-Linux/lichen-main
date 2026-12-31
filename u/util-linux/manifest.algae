@@ -24,11 +24,9 @@ build() {
 	--disable-chfn-chsh
 	--disable-newgrp
 	--disable-nologin
-	--disable-debuginfod
-	--disable-libdebuginfod
     )
     ./autogen.sh
     ./configure "${_build_options[@]}"
-    make -j$PKG_THREADS
-    make install DESTDIR="$PKG_DEST_DIR"
+    make -j$PKG_THREADS usrsbin_execdir=/usr/bin
+    make install DESTDIR="$PKG_DEST_DIR" usrsbin_execdir=/usr/bin
 }
