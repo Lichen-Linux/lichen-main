@@ -24,6 +24,8 @@ build() {
 	--disable-chfn-chsh
 	--disable-newgrp
 	--disable-nologin
+	--disable-liblastlog2
+	--without-cap-ng
     )
     ./autogen.sh
     ./configure "${_build_options[@]}"
