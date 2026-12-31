@@ -21,6 +21,8 @@ build() {
     _build_flags=(
         --prefix="/usr"
         --sysconfdir="/etc"
+	--libdir="/usr/lib"
+	--sbindir="/usr/bin"
         --enable-elf-shlibs
         --disable-libblkid
         --disable-libuuid
