@@ -7,6 +7,6 @@ PKG_JOB_PRIORITY=1
 FLAG_GIT=1
 
 build() {
-    make -j$PKG_THREADS prefix=/usr lib=lib RAISE_SETFCAP=no
-    make prefix=/usr lib=lib RAISE_SETFCAP=no install DESTDIR="${PKG_DEST_DIR}"
+    make -j$PKG_THREADS prefix=/usr lib=lib sbindir=/usr/bin RAISE_SETFCAP=no
+    make prefix=/usr lib=lib sbindir=/usr/bin RAISE_SETFCAP=no install DESTDIR="${PKG_DEST_DIR}"
 }
