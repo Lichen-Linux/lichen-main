@@ -9,5 +9,5 @@ FLAG_PREPACKAGED=1
 build() {
     cd src
     make -j$PKG_THREADS PREFIX=/usr LIBSUBDIR=/lib
-    make DESTDIR="$PKG_DEST_DIR" install
+    make DESTDIR="$PKG_DEST_DIR" PREFIX=/usr LIBSUBDIR=/lib install
 }
