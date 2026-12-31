@@ -36,7 +36,7 @@ build() {
     ./configure "${_build_flags[@]}"
 
     make -j$PKG_THREADS
-    make install DESTDIR="$PKG_DEST_DIR" exec_prefix=/usr
+    make install DESTDIR="$PKG_DEST_DIR" exec_prefix=/usr sbindir=/usr/bin usbindir=/usr/bin
 
     # Use yescrypt and /var/mail if this release ships a login.defs
     if [ -f "$PKG_DEST_DIR/etc/login.defs" ]; then
