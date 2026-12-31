@@ -7,6 +7,6 @@ PKG_JOB_PRIORITY=4
 FLAG_PREPACKAGED=1
 
 build() {
-    make -j$PKG_THREADS PREFIX=/usr LIBDIR=/lib
-    make DESTDIR="$PKG_DEST_DIR" install
+    make -j$PKG_THREADS PREFIX=/usr LIBDIR=/usr/lib
+    make PREFIX=/usr LIBDIR=/usr/lib DESTDIR="$PKG_DEST_DIR" install
 }
