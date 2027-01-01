@@ -59,7 +59,7 @@ build() {
 
     mkdir -p "$PKG_DEST_DIR/usr/lib"
     cp -a "$_stage/usr/lib"/libgcc_s.so.1 "$PKG_DEST_DIR/usr/lib/"
-    cp -a "$_stage/usr/lib"/libstdc++.so.6 "$PKG_DEST_DIR/usr/lib/"
+    cp -a "$_stage/usr/lib"/libstdc++.so.6* "$PKG_DEST_DIR/usr/lib/"
 
     rm -f "$PKG_DEST_DIR/usr/lib"/*-gdb.py
 }
