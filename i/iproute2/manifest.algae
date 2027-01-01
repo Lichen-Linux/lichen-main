@@ -14,11 +14,22 @@ DEPENDS="glibc libbpf libelf libcap zlib"
 PKG_JOB_PRIORITY=2
 
 build() {
+
+    printf '%s\n' \
+        '#!/usr/bin/env bash' \
+        'for arg in "$@"; do' \
+        '    case "$arg" in' \
+        '        libmnl*|libtirpc*|xtables*) exit 1 ;;' \
+        '    esac' \
+        'done' \
+        'exec pkg-config "$@"' > _pkgconf
+    chmod +x _pkgconf
+
     # arpd needs Berkeley DB, which we don't have
     sed -i /ARPD/d Makefile
     rm -f man/man8/arpd.8
 
-    ./configure
+    PKG_CONFIG="$PWD/_pkgconf" ./configure
 
     make -j$PKG_THREADS NETNS_RUN_DIR=/run/netns
     make install DESTDIR="$PKG_DEST_DIR" SBINDIR=/usr/bin
