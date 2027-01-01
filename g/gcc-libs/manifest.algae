@@ -1,0 +1,65 @@
+PKG_NAME="gcc"
+PKG_PRETTY="gcc"
+PKG_DESC="GNU Compiler"
+PKG_URL="https://github.com/gnutools/gcc.git"
+
+PKG_LICENSE="gpl-v2"
+PKG_MAINTAINER="so4neet"
+PKG_PROVIDES="libgcc_s.so.1 libstdc++.so.6"
+
+FLAG_GIT=1
+
+MAKE_DEPENDS="glibc"
+
+DEPENDS=""
+
+PKG_JOB_PRIORITY=16
+
+build() {
+
+    # Force merged lib
+    case "$(uname -m)" in
+	x86_64)
+	    sed -e '/m64=/s/lib64/lib/' -i.orig gcc/config/i386/t-linux64
+	    ;;
+	aarch64)
+	    sed -e '/lp64=/s/lib64/lib/' -i.orig gcc/config/aarch64/t-aarch64-linux
+	    ;;
+    esac
+
+    _build_flags=(
+        --prefix=/usr
+	--libdir=/usr/lib
+	--libexecdir=/usr/lib
+	--enable-languages=c,c++
+	--enable-__cxa_atexit
+	--enable-threads=posix
+	--enable-gnu-unique-object
+	--enable-linker-build-id
+	--with-system-zlib
+	--disable-multilib
+	--disable-bootstrap
+	--disable-nls
+	--disable-libsanitizer
+	--disable-libvtv
+	--disable-libssp
+	--disable-libquadmath
+	--disable-libstdcxx-pch
+    )
+
+    mkdir -p build
+    cd build
+    
+    ../configure "${_build_flags[@]}"
+    make -j$PKG_THREADS all-gcc all-target-libgcc all-target-libstdc++-v3
+
+    _stage="$PWD/stage"
+    rm -rf "$_stage"
+    make DESTDIR="$_stage" install-target-libgcc install-target-libstdc++-v3
+
+    mkdir -p "$PKG_DEST_DIR/usr/lib"
+    cp -a "$_stage/usr/lib"/libgcc_s.so.1 "$PKG_DEST_DIR/usr/lib/"
+    cp -a "$_stage/usr/lib"/libstdc++.so.6 "$PKG_DEST_DIR/usr/lib/"
+
+    rm -f "$PKG_DEST_DIR/usr/lib"/*-gdb.py
+}
