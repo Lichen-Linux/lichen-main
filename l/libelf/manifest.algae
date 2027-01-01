@@ -7,9 +7,23 @@ PKG_JOB_PRIORITY=16
 FLAG_PREPACKAGED=1
 
 build() {
-    ./configure \
-        --prefix=/usr \
-        --libdir=/usr/lib
+    printf '%s\n' \
+        '#!/usr/bin/env bash' \
+        'for arg in "$@"; do' \
+        '    case "$arg" in' \
+        '        libarchive*) exit 1 ;;' \
+        '    esac' \
+        'done' \
+        'exec pkg-config "$@"' > _pkgconf
+    chmod +x _pkgconf
+    _build_flags=(
+    --prefix=/usr
+    --libdir=/usr/lib
+    --disable-debuginfod
+    --disable-libdebuginfod
+    )
+
+    PKG_CONFIG="$PWD/_pkgconf" ./configure "${_build_flags[@]}" 
 
     make -j$PKG_THREADS
     make DESTDIR="$PKG_DEST_DIR" install

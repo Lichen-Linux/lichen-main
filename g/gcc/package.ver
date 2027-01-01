@@ -1,1 +1,0 @@
-LATEST_TAG=$(git ls-remote --tags --refs "https://github.com/gnutools/gcc.git" | awk -F/ '{print $NF}' | grep -E -v '(release|lib|egcs|g77|start|last|go|embedded|cutover|first|test|Thesis|rc)' | sort -V | tail -n 1)
