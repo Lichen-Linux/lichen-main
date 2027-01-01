@@ -1,6 +1,6 @@
-PKG_NAME="gcc"
-PKG_PRETTY="gcc"
-PKG_DESC="GNU Compiler"
+PKG_NAME="gcc-libs"
+PKG_PRETTY="gcc-libs"
+PKG_DESC="GNU Compiler Libraries"
 PKG_URL="https://github.com/gnutools/gcc.git"
 
 PKG_LICENSE="gpl-v2"
